@@ -1,6 +1,6 @@
 # 6. Documentation for selection save and restore module.
 
-[[Documentation Home|Documentation home]]
+[[Documentation home|Documentation Home]]
 
 # Selection save and restore module
 
@@ -42,7 +42,7 @@ If you've saved a selection but do not need to restore it, you can remove the ma
 
 ## API
 
-### `rangy.saveSelection([[Window|win]])`
+### `rangy.saveSelection([[win|Window]])`
 
 Saves the current selection for the specified window by adding hidden marker elements into the DOM at the beginning and end of the selection (or a single marker element if the selection is an insertion point or caret). If no window is specified, the current window is used.
 

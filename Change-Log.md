@@ -174,9 +174,9 @@ Version 1.0 released. Changes since 1.0 beta 2 are:
 - Fix for [issue 23](https://github.com/timdown/rangy/issues#issue/23)
 - Fix for [issue 21](https://github.com/timdown/rangy/issues#issue/21)
 - Added `canSurroundContents()` method to Range objects
-- Added `checkForChanges` parameter to `refresh()` method of [[Rangy Selection|Selection]] objects
+- Added `checkForChanges` parameter to `refresh()` method of [[Selection|Rangy Selection]] objects
 - Various fixes for control selections in IE
-- Fixes for control selections and selections containing multiple ranges in [[Save Restore Module|Save/restore module]]
+- Fixes for control selections and selections containing multiple ranges in [[Save/restore module|Save Restore Module]]
 - Moved `DOMException` from `rangy.dom` to `rangy`
 - Moved `RangeException` from `rangy.DomRange` to `rangy`
 
@@ -187,13 +187,13 @@ Version 1.0 released. Changes since 1.0 beta 2 are:
 Uploaded 1.0 beta 2 build. This build provides:
 - A fix for [issue 19](https://github.com/timdown/rangy/issues#issue/19)
 - Added `rangy.createMissingNativeApi()` method, which provides implementations of `document.createRange()` and `window.getSelection()` in browsers that don't have them (IE 6-8)
-- Added `canDeserializeRange()` and `canDeserializeSelection()` methods to [[Serializer Module|Serializer module]]
+- Added `canDeserializeRange()` and `canDeserializeSelection()` methods to [[Serializer module|Serializer Module]]
 
 ----
 
 **10 November 2010**
 
-Uploaded 1.0 beta 1 build. This provides a workaround for [issue 17](https://github.com/timdown/rangy/issues#issue/17) and makes checksums optional in the [[Serializer Module|Serializer module]]. Module file names are now prefixed with `rangy-`. No new functionality will now be added before the 1.0 release.
+Uploaded 1.0 beta 1 build. This provides a workaround for [issue 17](https://github.com/timdown/rangy/issues#issue/17) and makes checksums optional in the [[Serializer module|Serializer Module]]. Module file names are now prefixed with `rangy-`. No new functionality will now be added before the 1.0 release.
 
 ----
 
@@ -205,13 +205,13 @@ New build uploaded. This build fixes a bug in IE TextRange to Range conversion a
 
 **3 November 2010**
 
-New build uploaded. This build fixes [issue 16](https://github.com/timdown/rangy/issues#issue/16) and improves the [[Serializer Module|Serializer module]] to use checksums and allow serialization relative to a root node.
+New build uploaded. This build fixes [issue 16](https://github.com/timdown/rangy/issues#issue/16) and improves the [[Serializer module|Serializer Module]] to use checksums and allow serialization relative to a root node.
 
 ----
 
 **31 October 2010**
 
-New build uploaded. Everything is now packaged in zip and tar.gz format. New build includes [[Serializer Module|Serializer module]] and the core contains changes to support the Serializer module.
+New build uploaded. Everything is now packaged in zip and tar.gz format. New build includes [[Serializer module|Serializer Module]] and the core contains changes to support the Serializer module.
 
 Also created a [Google Group for Rangy discussion](http://groups.google.com/group/rangy).
 
@@ -227,7 +227,7 @@ New build (revision 184) of the core uploaded. This contains a fix for [issue 14
 
 New build (revision 181) of the core uploaded. This contains bugfixes for the `normalizeBoundaries()` method of range objects.
 
-Also uploaded a new version of the [[Selection Save Restore Module|selection save/restore module]] with an optimization for insertion points and API moved to the `rangy` object rather than the previous separate `rangy.saveRestore` object.
+Also uploaded a new version of the [[selection save/restore module|Selection Save Restore Module]] with an optimization for insertion points and API moved to the `rangy` object rather than the previous separate `rangy.saveRestore` object.
 
 ----
 

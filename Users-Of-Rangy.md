@@ -1,6 +1,6 @@
 # Users of Rangy
 
-[[Documentation Home|Documentation home]] 
+[[Documentation home|Documentation Home]] 
 
 # Users of Rangy
 

@@ -1,6 +1,6 @@
 # 3. Documentation for Selection objects in Rangy
 
-[[Documentation Home|Documentation home]] 
+[[Documentation home|Documentation Home]] 
 
 # Selection objects in Rangy
 
@@ -163,7 +163,7 @@ In Internet Explorer, if the native browser selection is a control selection, th
 
 ----
 
-### `refresh([[Boolean|checkForChanges]])`
+### `refresh([[checkForChanges|Boolean]])`
 
 Synchronises the selection with the underlying native browser selection. Call this method after you've manipulated the native selection object or if the user has had the chance to change the selection.
 

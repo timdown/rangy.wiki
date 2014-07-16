@@ -1,6 +1,6 @@
 # 7. Documentation for Serializer module
 
-[[Documentation Home|Documentation home]]
+[[Documentation home|Documentation Home]]
 
 # Serializer module
 
@@ -43,7 +43,7 @@ The example uses `rangy.restoreSelectionFromCookie()` and `rangy.saveSelectionCo
 
 This module adds the following methods to the `rangy` object:
 
-### `rangy.serializeSelection([[Selection|sel[, Boolean omitChecksum, [Element rootNode]]])`
+### `rangy.serializeSelection([[sel[, Boolean omitChecksum, [Element rootNode|Selection]]])`
 
 Serializes the specified selection object (which may be a Rangy selection or native browser selection) relative to `rootNode` and returns a string. If no selection object is provided, the selection for the current window is used. If `rootNode` is not provided, serialization is relative to the document's root element.
 
@@ -65,7 +65,7 @@ N.B. If the state of the DOM is different from when the selection was originally
 
 ----
 
-### `rangy.serializeRange(Range range[Boolean omitChecksum, [[Element|rootNode]]](,))`
+### `rangy.serializeRange(Range range[Boolean omitChecksum, [[rootNode|Element]]](,))`
 
 Serializes the specified range object (which may be a Rangy range or native browser `Range`) relative to `rootNode` to a string and returns it. If `rootNode` is not provided, serialization is relative to the document's root element.
 
@@ -101,7 +101,7 @@ N.B. If the state of the DOM is different from when the `DomPosition` was origin
 
 ----
 
-### `rangy.saveSelectionCookie([[Window|win, [Object props]]])`
+### `rangy.saveSelectionCookie([[win, [Object props|Window]]])`
 
 Serializes the selection within the specified window to a string and stored it in a cookie. If no window object is provided, the current window is used.
 
@@ -114,7 +114,7 @@ The properties of the cookie that is stored may be customized by the optional `p
 
 ----
 
-### `rangy.restoreSelectionFromCookie([[Window|win]])`
+### `rangy.restoreSelectionFromCookie([[win|Window]])`
 
 Deserializes a serialized selection saved in a cookie by `saveSelectionCookie` and updates the selection for the window specified. If `win` is not specified, the current window is used.
 

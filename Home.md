@@ -6,20 +6,16 @@
 
 The following are the core Rangy objects:
 
-- [[Rangy Object|The main Rangy object]], which acts as a namespace for Rangy functionality;
-- [[Rangy Range|Range]], representing a portion of an HTML document and based on the DOM Level 2 Range interface;
-- [[Rangy Selection|Selection]], representing the user's selection within an HTML document.
-- [[Dom Utils|DOM Utils]], a collection of DOM-related helper functions used internally by Rangy but also available via `rangy.dom`.
+- [[The main Rangy object|Rangy Object]], which acts as a namespace for Rangy functionality;
+- [[Range|Rangy Range]], representing a portion of an HTML document and based on the DOM Level 2 Range interface;
+- [[Selection|Rangy Selection]], representing the user's selection within an HTML document.
+- [[DOM Utils|Dom Utils]], a collection of DOM-related helper functions used internally by Rangy but also available via `rangy.dom`.
 
 ## Modules
 
 Rangy also comes with optional modules, each of which comes in a separate .js file. Current modules are:
 
-- [[Selection Save Restore Module|Selection save and restore]]
+- [[Selection save and restore|Selection Save Restore Module]]
 - [CSS class apply and remove to/from selection](CSSClassApplierModule)
-- [[Serializer Module|Selection and Range serialization]]
-- [[Text Range Module|Text-based extensions to selection and range]]
-
-## Other documentation
-
-Other pages within the documentation are at various stages of completion and will be linked from this page when completed.Welcome to the rangy wiki!
+- [[Selection and Range serialization|Serializer Module]]
+- [[Text-based extensions to selection and range|Text Range Module]]

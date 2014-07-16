@@ -1,6 +1,6 @@
 # 2. Documentation for Range objects in Rangy
 
-[[Documentation Home|Documentation home]] 
+[[Documentation home|Documentation Home]] 
 
 # Range objects in Rangy
 
@@ -49,7 +49,7 @@ There are two related methods for creating a range:
 
 ----
 
-### =`rangy.createNativeRange([[Document|doc]])`=
+### =`rangy.createNativeRange([[doc|Document]])`=
 
 In IE 6-8, this method creates and returns a `TextRange` object for the specified document. In other browsers, it creates and returns a native browser `Range` object for the document specified.
 
@@ -57,7 +57,7 @@ The `doc` parameter is optional and defaults to the current document.
 
 ----
 
-### =`rangy.createRangyRange([[Document|doc]])`=
+### =`rangy.createRangyRange([[doc|Document]])`=
 
 This will create a pure JavaScript Range object that does not wrap a native browser Range. This has all the same properties and methods as a range created with `rangy.createRange()` and can be used in exactly the same way. The advantage of this kind of range is that it's guaranteed to behave the same in all browsers, but at the cost of inferior performance.
 
@@ -394,7 +394,7 @@ Collapses the range to a single point immediately after the specified node.
 
 ----
 
-### `getNodes([[Array|nodeTypes[, Function filter]]])`
+### `getNodes([[nodeTypes[, Function filter|Array]]])`
 
 Returns an array containing all the nodes partially or wholly contained within the range that are of the types specified and satisfy the specified filter. For a collapsed range, this method always returns an empty array. If `nodeTypes` is falsy then nodes of all node types present within the range are returned; if no filter is supplied, all nodes of the specified types are returned.
 
@@ -410,7 +410,7 @@ For example, the following will obtain all the text nodes within the document bo
 
 ----
 
-### `createNodeIterator([[Array|nodeTypes[, Function filter]]])`
+### `createNodeIterator([[nodeTypes[, Function filter|Array]]])`
 
 Returns an iterator object with methods `next()`, `hasNext()` and `detach()` that iterates over all the nodes partially or wholly contained within the range that are of the types specified and satisfy the specified filter. For a collapsed range, no nodes are iterated. If `nodeTypes` is falsy then nodes of all node types present within the range are returned; if no filter is supplied, all nodes of the specified types are returned.
 

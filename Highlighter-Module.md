@@ -1,6 +1,6 @@
 # 9. Documentation for HighlighterModule module
 
-[[Documentation Home|Documentation home]]
+[[Documentation home|Documentation Home]]
 
 # Highlighter module
 
@@ -16,14 +16,14 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
 ## Dependencies
 
-- [[Text Range Module|TextRange]] (only required if using "TextRange" type Highlighter)
+- [[TextRange|Text Range Module]] (only required if using "TextRange" type Highlighter)
 - [Class applier](CSSClassApplierModule)
 
 ## API
 
 This module adds the following methods to the `rangy` object:
 
-### `rangy.createHighlighter([[Document|doc, [string type]])`
+### `rangy.createHighlighter([[doc, [string type|Document]])`
 
 Creates and returns a `Highlighter` object for the DOM `Document` object. If none is supplied, the current document is used.
 
@@ -31,7 +31,7 @@ The `type` parameter determines which algorithm is used for converting ranges to
 
 - **textContent**: A simple algorithm for generating character offsets from ranges based on all the text node content in the document. This approach has the advantage of being fast and reliable but the disadvantages of being susceptible to any changes to text nodes within the DOM, including collapsed white space characters and those in hidden element, and of being much less likely to generate offsets that work in a browser other than the one in which they were created.
 
-- **TextRange**: If this value is used, the [[Text Range Module|TextRange module]] must be loaded. This is a more complicated approach. It has the advantage of being designed to take into account only characters that are visible on the page, making it more resilient to insignificant DOM changes and more likely to generate offsets that work in browsers other than the one in which they were created. However, it is slow. Very slow on large DOM.
+- **TextRange**: If this value is used, the [[TextRange module|Text Range Module]] must be loaded. This is a more complicated approach. It has the advantage of being designed to take into account only characters that are visible on the page, making it more resilient to insignificant DOM changes and more likely to generate offsets that work in browsers other than the one in which they were created. However, it is slow. Very slow on large DOM.
 
 The default is "textContent".
 
@@ -53,7 +53,7 @@ A class applier for `className` must have previously been added to the highlight
 
 ----
 
-### `unhighlightSelection([[Selection|selection]])`
+### `unhighlightSelection([[selection|Selection]])`
 
 Removes all highlights that overlap the current selection (or `selection`, if supplied).
 
@@ -65,7 +65,7 @@ Removes all highlights.
 
 ----
 
-### `serialize([[Selection|selection]])`
+### `serialize([[selection|Selection]])`
 
 Serializes all highlights into a single string. This string may be passed into the `deserialize()` method on a different page visit.
 

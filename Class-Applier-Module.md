@@ -1,6 +1,6 @@
 # 5. Documentation for Class Applier module
 
-[[Documentation Home|Documentation home]]
+[[Documentation Home|Home]]
 
 # Class Applier Module
 

@@ -1,6 +1,6 @@
 # 4. Properties and methods of the main rangy object
 
-[[Documentation Home|Documentation home]]
+[[Documentation home|Documentation Home]]
 
 # Properties and methods of the main rangy object
 
@@ -23,7 +23,7 @@ An object containing configuration properties:
 
 ### `rangy.dom`
 
-An object containing [[Dom Utils|DOM-related utility functions]].
+An object containing [[DOM-related utility functions|Dom Utils]].
 
 ----
 
@@ -112,17 +112,17 @@ Provides implementations of `document.createRange()` and `window.getSelection()`
 However, this is not the preferred way of using Rangy:
 
 - Involves modifying host objects (`window` and `document`), which is generally a bad idea;
-- IE gets Rangy Range and Selection objects, which [[How Rangy Differs From Native Apis|behave slightly differently to native objects]], while other browsers keep their variously bug-ridden native Range and Selection objects, meaning that things will not necessarily work uniformly. However, in many cases it may well be good enough.
+- IE gets Rangy Range and Selection objects, which [[behave slightly differently to native objects|How Rangy Differs From Native Apis]], while other browsers keep their variously bug-ridden native Range and Selection objects, meaning that things will not necessarily work uniformly. However, in many cases it may well be good enough.
 
 ----
 
-### `rangy.createNativeRange([[Document|doc]])`
+### `rangy.createNativeRange([[doc|Document]])`
 
 Creates and returns a native browser Range or TextRange for the specified document. If no document is provided, the current document is used.
 
 ----
 
-### `rangy.createRange([[Document|doc]])`
+### `rangy.createRange([[doc|Document]])`
 
 Creates and returns a [[Rangy Range|Rangy Range]] object for the specified document. If no document is provided, the current document is used.
 
@@ -130,7 +130,7 @@ This is the main method for creating Ranges.
 
 ----
 
-### `rangy.createRangyRange([[Document|doc]])`
+### `rangy.createRangyRange([[doc|Document]])`
 
 Creates and returns a pure JavaScript Rangy Range object for the specified document. If no document is provided, the current document is used.
 
@@ -138,13 +138,13 @@ Use this in preference to `rangy.createRange()` if you want to be certain of ide
 
 ----
 
-### `rangy.getNativeSelection([[Window|win]])`
+### `rangy.getNativeSelection([[win|Window]])`
 
 Returns the native browser selection object for the specified window. If no window is provided, the current window is used.
 
 ----
 
-### `rangy.getSelection([[Window|win]])`
+### `rangy.getSelection([[win|Window]])`
 
 Creates and returns a Rangy selection object for the specified window object. If no window is provided, the current window is used.
 
@@ -176,7 +176,7 @@ Initializes Rangy if it has not already been initialized. Rangy initializes itse
 
 ----
 
-### `rangy.isSelectionValid([[Window|win]])`
+### `rangy.isSelectionValid([[win|Window]])`
 
 ### =<font color="green">From v1.1.2</font>=
 

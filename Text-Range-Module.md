@@ -1,6 +1,6 @@
 # 8. Documentation for TextRange module
 
-[[Documentation Home|Documentation home]] 
+[[Documentation home|Documentation Home]] 
 
 # TextRange Module
 
@@ -166,7 +166,7 @@ Returns an object specifying the selection as character indices within the visib
 
 Restores a selection previously saved using `saveCharacterRanges()`.
 
-These two methods provide a character index-based selection save and restore which is not vulnerable to formatting changes (unlike Rangy's existing [[Selection Save Restore Module|selection save/restore module]]).
+These two methods provide a character index-based selection save and restore which is not vulnerable to formatting changes (unlike Rangy's existing [[selection save/restore module|Selection Save Restore Module]]).
 
 ----
 

@@ -1,6 +1,6 @@
 # New features in Rangy 1.3
 
-[[Documentation Home|Documentation home]] 
+[[Documentation home|Documentation Home]] 
 
 # New features in Rangy 1.3
 
