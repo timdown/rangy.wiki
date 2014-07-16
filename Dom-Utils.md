@@ -102,7 +102,7 @@ Splits a character node into two at the character index specified by `index` and
 
 ### `rangy.dom.getIframeWindow(Element iframeEl)`
 
-### =<font color="green">From v1.1</font>=
+#### _From v1.1_
 
 Returns the Window object for the specified `<iframe>` element.
 
@@ -110,6 +110,6 @@ Returns the Window object for the specified `<iframe>` element.
 
 ### `rangy.dom.getIframeDocument(Element iframeEl)`
 
-### =<font color="green">From v1.1</font>=
+#### _From v1.1_
 
 Returns the Document object for the specified `<iframe>` element.

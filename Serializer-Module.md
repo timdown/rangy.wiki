@@ -1,6 +1,6 @@
 # 7. Documentation for Serializer module
 
-[[Documentation home|Documentation Home]]
+[[Documentation Home|Home]]
 
 # Serializer module
 

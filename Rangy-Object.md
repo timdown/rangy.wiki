@@ -1,6 +1,6 @@
 # 4. Properties and methods of the main rangy object
 
-[[Documentation home|Documentation Home]]
+[[Documentation Home|Home]]
 
 # Properties and methods of the main rangy object
 
@@ -154,7 +154,7 @@ This method also has the effect of refreshing the Rangy selection for the specif
 
 ### `rangy.getIframeSelection(Element iframeEl)`
 
-### =<font color="green">From v1.1</font>=
+#### _From v1.1_
 
 Convenience method for creating a Selection object for the specified `<iframe>` element.
 
@@ -166,7 +166,7 @@ This method also has the effect of refreshing the Rangy selection for the specif
 
 Initializes Rangy if it has not already been initialized. Rangy initializes itself automatically once the document has loaded but this method ensures that Rangy is ready to use. It's useful in a `load` or `DOMContentLoaded` event handler, such as one provided by jQuery's `$(document).ready()`, or when Rangy's script is loaded after the document has loaded.
 
-### =Example=
+#### Example
 
     window.onload = function() {
         rangy.init();
@@ -178,7 +178,7 @@ Initializes Rangy if it has not already been initialized. Rangy initializes itse
 
 ### `rangy.isSelectionValid([[win|Window]])`
 
-### =<font color="green">From v1.1.2</font>=
+#### _From v1.1.2_
 
 Checks whether the range(s) extracted from the selection for the specified window are actually located within that window's document. This is to work around a quirk in Internet Explorer, which returns a collapsed range within the main document when attempting to retrieve the selection from an iframe which had a collapsed selection prior to losing the focus.
 

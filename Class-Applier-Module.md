@@ -23,11 +23,11 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
 ## API
 
-### `rangy.createClassApplier(String theClass[Object options[, Array tagNames]](,))`
+### `rangy.createClassApplier(String theClass[, Object options[, Array tagNames]])`
 
-#### <font color="red">Deprecated from v1.1</font>
+#### _`tagNames` parameter new in v1.1_
 
-#### <font color="red">Deprecated from v1.1</font>
+#### _`tagNames` parameter new in v1.1_
 
 Creates and returns a `ClassApplier` object. Elements created by this object are given the class `theClass`. Each property of the `options` parameter object is optional and uses the appropriate default value if not specified. The available properties are:
 
@@ -93,7 +93,7 @@ Applies this ClassApplier's class to all of the text contained within the specif
 
 ### `detach([[Document|doc]])`
 
-#### <font color="red">Deprecated from v1.1</font>
+#### _Deprecated from v1.1_
 
 Removes this ClassApplier's unique class from all elements within the specified document. If no document is provided, the current document is used.
 

@@ -1,10 +1,10 @@
 # 9. Documentation for HighlighterModule module
 
-[[Documentation home|Documentation Home]]
+[[Documentation Home|Home]]
 
 # Highlighter module
 
-## <font color="red">This module will be released in Rangy 1.3. It is  incomplete and the API may change.</font>
+## _This module will be released in Rangy 1.3. It is  incomplete and the API may change._
 
 Provides an API for adding, removing, serializing and deserializing highlights for static HTML based on the user selection.
 

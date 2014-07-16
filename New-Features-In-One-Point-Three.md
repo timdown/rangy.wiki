@@ -1,10 +1,10 @@
 # New features in Rangy 1.3
 
-[[Documentation home|Documentation Home]] 
+[[Documentation Home|Home]] 
 
 # New features in Rangy 1.3
 
-## <font color="red">Rangy 1.3 is still in development. It is  incomplete and the API may change.</font>
+## _Rangy 1.3 is still in development. It is  incomplete and the API may change._
 
 ### New TextRange module
 

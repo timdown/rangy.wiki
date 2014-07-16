@@ -1,6 +1,6 @@
 # 6. Documentation for selection save and restore module.
 
-[[Documentation home|Documentation Home]]
+[[Documentation Home|Home]]
 
 # Selection save and restore module
 

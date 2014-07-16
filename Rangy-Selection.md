@@ -1,6 +1,6 @@
 # 3. Documentation for Selection objects in Rangy
 
-[[Documentation home|Documentation Home]] 
+[[Documentation Home|Home]] 
 
 # Selection objects in Rangy
 
@@ -175,7 +175,7 @@ If `checkForChanges` is specified and `true`, this method returns a Boolean indi
 
 Collapses the selection to a point specified by the node and offset.
 
-### =Example=
+#### Example
 
 To collapse the selection to the start of the body:
     var sel = rangy.getSelection();
@@ -217,7 +217,7 @@ Note that this method is not currently specified by the [W3C HTML Editing specif
 
 ### `toHtml()`
 
-### =<font color="green">From v1.2</font>=
+#### _From v1.2_
 
 Returns a string containing an HTML representation of the selection.
 

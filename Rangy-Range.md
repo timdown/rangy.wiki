@@ -1,6 +1,6 @@
 # 2. Documentation for Range objects in Rangy
 
-[[Documentation home|Documentation Home]] 
+[[Documentation Home|Home]] 
 
 # Range objects in Rangy
 
@@ -49,7 +49,7 @@ There are two related methods for creating a range:
 
 ----
 
-### =`rangy.createNativeRange([[doc|Document]])`=
+#### `rangy.createNativeRange([[doc|Document]])`
 
 In IE 6-8, this method creates and returns a `TextRange` object for the specified document. In other browsers, it creates and returns a native browser `Range` object for the document specified.
 
@@ -57,7 +57,7 @@ The `doc` parameter is optional and defaults to the current document.
 
 ----
 
-### =`rangy.createRangyRange([[doc|Document]])`=
+#### `rangy.createRangyRange([[doc|Document]])`
 
 This will create a pure JavaScript Range object that does not wrap a native browser Range. This has all the same properties and methods as a range created with `rangy.createRange()` and can be used in exactly the same way. The advantage of this kind of range is that it's guaranteed to behave the same in all browsers, but at the cost of inferior performance.
 
@@ -145,21 +145,21 @@ Sets the end boundary of the range to be immediately after the specified node.
 
 ### `setStartAndEnd(Node startNode, Number startOffset[Node endNode](,)[Number endOffset](,))`
 
-### =<font color="green">From v1.3</font>=
+#### _From v1.3_
 
 Sets the start and end boundaries of the range.
 
 The number of arguments is variable. The forms are:
 
-### =`setStartAndEnd(Node node, Number offset)`=
+#### `setStartAndEnd(Node node, Number offset)`
 
 Collapses the range to a single point represented by the node and offset. This is identical to `collapseTo(node, offset)`.
 
-### =`setStartAndEnd(Node node, Number startOffset, Number endOffset)`=
+#### `setStartAndEnd(Node node, Number startOffset, Number endOffset)`
 
 Sets the range to start and end within `node`, spanning the range between `startOffset` and `endOffset` within `node`.
 
-### =`setStartAndEnd(Node startNode, Number startOffset, Node endNode, Number endOffset)`=
+#### `setStartAndEnd(Node startNode, Number startOffset, Node endNode, Number endOffset)`
 
 Sets the range to start at offset `startOffset` within node `startNode` and end at offset `endOffset` within node `endNode`. This is identical to `setStart(startNode, startOffset)` followed by `setEnd(endNode, endOffset)`.
 
@@ -243,7 +243,7 @@ Returns a new range with identical boundary points to the current range.
 
 ### `isValid()`
 
-### =<font color="green">From v1.2</font>=
+#### _From v1.2_
 
 Returns a Boolean that is `true` if the range start and end boundaries are valid, i.e. the boundary container nodes still exist in the document and the boundary offsets are valid for the boundary nodes.
 
@@ -265,7 +265,7 @@ Returns the text contained within the range.
 
 ### `toHtml()`
 
-### =<font color="green">From v1.2</font>=
+#### _From v1.2_
 
 Returns a string containing an HTML representation of the range.
 
@@ -290,7 +290,7 @@ Returns -1, 0, or 1 depending on whether the point represented by the node and o
 
 ### `intersectsOrTouchesRange(Range range)`
 
-### =<font color="green">From v1.3</font>=
+#### _From v1.3_
 
 Returns a Boolean indicating whether the current range intersects or touches (i.e. shares a boundary with, start-to-end or end-to-start) the specified range.
 
@@ -310,7 +310,7 @@ Returns a Boolean indicating whether the current range intersects the specified 
 
 ### `intersection(Range range)`
 
-### =<font color="green">From v1.1</font>=
+#### _From v1.1_
 
 Returns a Range representing the portion of the document that is contained within both the current range and the specified range or `null` if there is no overlap.
 
@@ -318,7 +318,7 @@ Returns a Range representing the portion of the document that is contained withi
 
 ### `union(Range range)`
 
-### =<font color="green">From v1.2</font>=
+#### _From v1.2_
 
 Providing `range` overlaps or touches the current range, returns the smallest possible Range containing the whole of both ranges, or `null` otherwise.
 
@@ -350,7 +350,7 @@ Returns a Boolean indicating whether the range contains the specified node's con
 
 ### `containsNodeText(Node node)`
 
-### =<font color="green">From v1.2</font>=
+#### _From v1.2_
 
 Returns a Boolean indicating whether the range contains all of the text (within text nodes) contained within `node`. This is to provide an intuitive means of checking whether a range "contains" a node if you consider the range as just in terms of the text it contains without having to worry about niggly details about range boundaries.
 
@@ -358,7 +358,7 @@ Returns a Boolean indicating whether the range contains all of the text (within 
 
 ### `containsRange(Range range)`
 
-### =<font color="green">From v1.2</font>=
+#### _From v1.2_
 
 Returns a Boolean indicating whether the current range completely contains `range`.
 
@@ -432,7 +432,7 @@ For example, the following will iterate over all the text nodes within the docum
 
 ### `getDocument()`
 
-### =<font color="green">From v1.2</font>=
+#### _From v1.2_
 
 Returns the `Document` element containing the range.
 
@@ -458,7 +458,7 @@ Returns a readable string representation of the range. For example,
 
 ### `equals(Range range)`
 
-### =<font color="green">From v1.1</font>=
+#### _From v1.1_
 
 Returns a Boolean indicating whether the current range's boundaries are identical to those of the specified range (which may be a Rangy Range or a native DOM Range).
 
@@ -466,9 +466,9 @@ Returns a Boolean indicating whether the current range's boundaries are identica
 
 ### `refresh()`
 
-### =<font color="green">From v1.1</font>=
+#### _From v1.1_
 
-### =Not available on pure Rangy Ranges created by `rangy.createRangyRange()`=
+#### Not available on pure Rangy Ranges created by `rangy.createRangyRange()`
 
 Synchronizes the range with the underlying native range. Behaviour may vary between browsers; in particular, IE's TextRange objects behave differently under DOM mutation to DOM Range objects found in other browsers. For this reason, use of this method is not generally recommended.
 

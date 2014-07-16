@@ -39,7 +39,7 @@ Creates and returns a `CssClassApplier` object. Elements created by this object 
 - `applyToEditableOnly`: Boolean value indicating whether to only apply the CSS class to editable content (`contentEditable` true or `designMode` "on"). The default is `false`.
 - `normalize`: As per the `normalize` function parameter in Rangy 1.1.
 
-### =Example=
+#### Example
 
 The following will create a CSS class applier that will surround a range or selection within a link (or links) to the Rangy home page, with class "someClass":
 

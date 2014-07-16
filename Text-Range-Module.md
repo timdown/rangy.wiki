@@ -1,10 +1,10 @@
 # 8. Documentation for TextRange module
 
-[[Documentation home|Documentation Home]] 
+[[Documentation Home|Home]] 
 
 # TextRange Module
 
-## <font color="red">This module will be released in Rangy 1.3. It is  incomplete and the API may change.</font>
+## _This module will be released in Rangy 1.3. It is  incomplete and the API may change._
 
 Rangy's TextRange module provides various methods for navigating and manipulating the visible text (see below for a definition of this) on a page by character or word.
 
