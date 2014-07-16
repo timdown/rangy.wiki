@@ -1,0 +1,76 @@
+# 9. Documentation for HighlighterModule module
+
+[[Documentation Home|Documentation home]]
+
+# Highlighter module
+
+## <font color="red">This module will be released in Rangy 1.3. It is  incomplete and the API may change.</font>
+
+Provides an API for adding, removing, serializing and deserializing highlights for static HTML based on the user selection.
+
+Keeping track of highlight positions is done using a character offset-based technique.
+
+Highlighting is done using the [CSSClassApplier module](CSSClassApplierModule) module.
+
+You can see a live example of this module in action [here](http://rangy.googlecode.com/svn/trunk/demos/highlighter.html).
+
+## Dependencies
+
+- [[Text Range Module|TextRange]] (only required if using "TextRange" type Highlighter)
+- [Class applier](CSSClassApplierModule)
+
+## API
+
+This module adds the following methods to the `rangy` object:
+
+### `rangy.createHighlighter([[Document|doc, [string type]])`
+
+Creates and returns a `Highlighter` object for the DOM `Document` object. If none is supplied, the current document is used.
+
+The `type` parameter determines which algorithm is used for converting ranges to and from character offsets. It can have either of the following values:
+
+- **textContent**: A simple algorithm for generating character offsets from ranges based on all the text node content in the document. This approach has the advantage of being fast and reliable but the disadvantages of being susceptible to any changes to text nodes within the DOM, including collapsed white space characters and those in hidden element, and of being much less likely to generate offsets that work in a browser other than the one in which they were created.
+
+- **TextRange**: If this value is used, the [[Text Range Module|TextRange module]] must be loaded. This is a more complicated approach. It has the advantage of being designed to take into account only characters that are visible on the page, making it more resilient to insignificant DOM changes and more likely to generate offsets that work in browsers other than the one in which they were created. However, it is slow. Very slow on large DOM.
+
+The default is "textContent".
+
+----
+
+## Highlighter API
+
+### `addClassApplier(CSSClassApplier applier)`
+
+Adds a [class applier](CSSClassApplierModule) that this highlighter can use to display highlights.
+
+----
+
+### `highlightSelection(string className[Selection selection](,))`
+
+Highlights the current selection (or `selection`, if supplied), applying the class `className`. Any existing highlights that overlap the selection are merged into the new highlight, even if they are not using the same class.
+
+A class applier for `className` must have previously been added to the highlighter using the `addClassApplier()` method.
+
+----
+
+### `unhighlightSelection([[Selection|selection]])`
+
+Removes all highlights that overlap the current selection (or `selection`, if supplied).
+
+----
+
+### `removeAllHighlights()`
+
+Removes all highlights.
+
+----
+
+### `serialize([[Selection|selection]])`
+
+Serializes all highlights into a single string. This string may be passed into the `deserialize()` method on a different page visit.
+
+----
+
+### `deserialize(string serialized)`
+
+Recreates highlights that were previously serialized using the `serialize()` method. 
