@@ -1,6 +1,5 @@
-# 4. Properties and methods of the main rangy object
 
-[[Documentation Home|Home]]
+[[Documentation home|Home]]
 
 # Properties and methods of the main rangy object
 
@@ -14,10 +13,10 @@ Some Rangy modules add extra methods to the main `rangy` object. These methods a
 
 An object containing configuration properties:
 
-- `alertOnFail` (<font color="green">**from v1.3**</font>): Boolean indicating whether to show an alert when Rangy fails to initialize. Defaults to `true`.
-- `alertOnWarn`: Boolean indicating whether Rangy's warning messages, which are usually sent to the browser's console (if present), are also alerted to the user. Defaults to `false`.
-- `checkSelectionRanges`: Boolean indicating whether any range added to a Rangy Selection is checked as it is added. See the [addRange() documentation](RangySelection#addRange(Range_range)) for details. Defaults to `true`.
-- `rangy.config.preferTextRange` (<font color="green">**from v1.2**</font>): Boolean indicating whether legacy `TextRange` and `document.selection` objects should be used internally rather than standard Range and Selection objects in browsers that have both (IE 9 and above). Set this option to `true` if you need Rangy in IE 9 and above to behave the same as in previous versions of IE. Defaults to `false`.
+  * `alertOnFail` (*from v1.3*): Boolean indicating whether to show an alert when Rangy fails to initialize. Defaults to `true`.
+  * `alertOnWarn`: Boolean indicating whether Rangy's warning messages, which are usually sent to the browser's console (if present), are also alerted to the user. Defaults to `false`.
+  * `checkSelectionRanges`: Boolean indicating whether any range added to a Rangy Selection is checked as it is added. See the [addRange() documentation](RangySelection#addRange(Range_range)) for details. Defaults to `true`.
+  * `rangy.config.preferTextRange` (*from v1.2*): Boolean indicating whether legacy `TextRange` and `document.selection` objects should be used internally rather than standard Range and Selection objects in browsers that have both (IE 9 and above). Set this option to `true` if you need Rangy in IE 9 and above to behave the same as in previous versions of IE. Defaults to `false`.
 
 ----
 
@@ -31,14 +30,14 @@ An object containing [[DOM-related utility functions|Dom Utils]].
 
 An object containing information about native browser support for `Range`, `TextRange` and `Selection` objects. It has the following properties:
 
-- `collapsedNonEditableSelectionsSupported`: Boolean indicating whether the browser allows collapsed selections that are not contained within an editable element or document.
-- `implementsControlRange`: : Boolean indicating whether the browser implements [ControlRange](http://msdn.microsoft.com/en-us/library/ms537447%28VS.85%29.aspx).
-- `implementsDomRange`: Boolean indicating whether the browser implements [DOM Level 2 Range](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html).
-- `implementsTextRange`: Boolean indicating whether the browser implements [TextRange](http://msdn.microsoft.com/en-us/library/ms535872%28VS.85%29.aspx).
-- `selectionHasAnchorAndFocus`: Boolean indicating whether the browser's selection object has `anchorNode`, `anchorOffset`, `focusNode` and `focusOffset` properties.
-- `selectionHasExtend`: Boolean indicating whether the browser's selection object has an `extend()` method.
-- `selectionHasRangeCount`: Boolean indicating whether the browser's selection object has the `rangeCount` property.
-- `selectionSupportsMultipleRanges`: Boolean indicating whether the browser's selection object supports multiple Ranges.
+  * `collapsedNonEditableSelectionsSupported`: Boolean indicating whether the browser allows collapsed selections that are not contained within an editable element or document.
+  * `implementsControlRange`: : Boolean indicating whether the browser implements [ControlRange](http://msdn.microsoft.com/en-us/library/ms537447%28VS.85%29.aspx).
+  * `implementsDomRange`: Boolean indicating whether the browser implements [DOM Level 2 Range](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html).
+  * `implementsTextRange`: Boolean indicating whether the browser implements [TextRange](http://msdn.microsoft.com/en-us/library/ms535872%28VS.85%29.aspx).
+  * `selectionHasAnchorAndFocus`: Boolean indicating whether the browser's selection object has `anchorNode`, `anchorOffset`, `focusNode` and `focusOffset` properties.
+  * `selectionHasExtend`: Boolean indicating whether the browser's selection object has an `extend()` method.
+  * `selectionHasRangeCount`: Boolean indicating whether the browser's selection object has the `rangeCount` property.
+  * `selectionSupportsMultipleRanges`: Boolean indicating whether the browser's selection object supports multiple Ranges.
 
 ----
 
@@ -64,8 +63,8 @@ Boolean indicating whether the browser supports the required functionality for R
 
 Object containing general utility functions used by Rangy:
 
-- `isHostObject()`, `isHostMethod()`, `isHostProperty()`: Feature detection functions originally taken from [an article by Peter Michaux](http://michaux.ca/articles/feature-detection-state-of-the-art-browser-scripting).
-- `areHostObjects()`, `areHostMethods()`, `areHostProperties()`: Convenience feature detection functions identical to `isHostObject()`, `isHostMethod()` and `isHostProperty()` respectively apart from taking an array of properties to test rather than a single property.
+  * `isHostObject()`, `isHostMethod()`, `isHostProperty()`: Feature detection functions originally taken from [an article by Peter Michaux](http://michaux.ca/articles/feature-detection-state-of-the-art-browser-scripting).
+  * `areHostObjects()`, `areHostMethods()`, `areHostProperties()`: Convenience feature detection functions identical to `isHostObject()`, `isHostMethod()` and `isHostProperty()` respectively apart from taking an array of properties to test rather than a single property.
 
 ----
 
@@ -73,8 +72,8 @@ Object containing general utility functions used by Rangy:
 
 Constructor function for Rangy's pure JavaScript Range implementation. Used internally and not intended for use by other code. This function also has a number of useful methods:
 
-- `inspect(Range range)`: Returns a string representation of the specified Range, which may be a Rangy Range or a native Range.
-- `rangesEqual(Range range1, Range range2)`: Compares two Ranges (which may be any combination of Rangy Ranges or native Ranges) and returns a Boolean indicating whether they represent the same part of the same document.
+  * `inspect(Range range)`: Returns a string representation of the specified Range, which may be a Rangy Range or a native Range.
+  * `rangesEqual(Range range1, Range range2)`: Compares two Ranges (which may be any combination of Rangy Ranges or native Ranges) and returns a Boolean indicating whether they represent the same part of the same document.
 
 
 ----
@@ -83,7 +82,7 @@ Constructor function for Rangy's pure JavaScript Range implementation. Used inte
 
 Constructor function for Rangy's Selection implementation. Used internally and not intended for use by other code. This function also has a method:
 
-- `inspect(Selection sel)`: Returns a string representation of the specified Selection object, which may be a Rangy Selection or a native Selection.
+  * `inspect(Selection sel)`: Returns a string representation of the specified Selection object, which may be a Rangy Selection or a native Selection.
 
 ----
 
@@ -111,18 +110,18 @@ Provides implementations of `document.createRange()` and `window.getSelection()`
 
 However, this is not the preferred way of using Rangy:
 
-- Involves modifying host objects (`window` and `document`), which is generally a bad idea;
-- IE gets Rangy Range and Selection objects, which [[behave slightly differently to native objects|How Rangy Differs From Native Apis]], while other browsers keep their variously bug-ridden native Range and Selection objects, meaning that things will not necessarily work uniformly. However, in many cases it may well be good enough.
+  * Involves modifying host objects (`window` and `document`), which is generally a bad idea;
+  * IE gets Rangy Range and Selection objects, which [[behave slightly differently to native objects|How Rangy Differs From Native Apis]], while other browsers keep their variously bug-ridden native Range and Selection objects, meaning that things will not necessarily work uniformly. However, in many cases it may well be good enough.
 
 ----
 
-### `rangy.createNativeRange([[doc|Document]])`
+### `rangy.createNativeRange([Document doc])`
 
 Creates and returns a native browser Range or TextRange for the specified document. If no document is provided, the current document is used.
 
 ----
 
-### `rangy.createRange([[doc|Document]])`
+### `rangy.createRange([Document doc])`
 
 Creates and returns a [[Rangy Range|Rangy Range]] object for the specified document. If no document is provided, the current document is used.
 
@@ -130,7 +129,7 @@ This is the main method for creating Ranges.
 
 ----
 
-### `rangy.createRangyRange([[doc|Document]])`
+### `rangy.createRangyRange([Document doc])`
 
 Creates and returns a pure JavaScript Rangy Range object for the specified document. If no document is provided, the current document is used.
 
@@ -138,13 +137,13 @@ Use this in preference to `rangy.createRange()` if you want to be certain of ide
 
 ----
 
-### `rangy.getNativeSelection([[win|Window]])`
+### `rangy.getNativeSelection([Window win])`
 
 Returns the native browser selection object for the specified window. If no window is provided, the current window is used.
 
 ----
 
-### `rangy.getSelection([[win|Window]])`
+### `rangy.getSelection([Window win])`
 
 Creates and returns a Rangy selection object for the specified window object. If no window is provided, the current window is used.
 
@@ -154,7 +153,7 @@ This method also has the effect of refreshing the Rangy selection for the specif
 
 ### `rangy.getIframeSelection(Element iframeEl)`
 
-#### _From v1.1_
+#### From v1.1
 
 Convenience method for creating a Selection object for the specified `<iframe>` element.
 
@@ -168,17 +167,19 @@ Initializes Rangy if it has not already been initialized. Rangy initializes itse
 
 #### Example
 
-    window.onload = function() {
-        rangy.init();
-        var sel = rangy.getSelection();
-        sel.selectAllChildren(document.body);
-    };
+```
+window.onload = function() {
+    rangy.init();
+    var sel = rangy.getSelection();
+    sel.selectAllChildren(document.body);
+};
+```
 
 ----
 
-### `rangy.isSelectionValid([[win|Window]])`
+### `rangy.isSelectionValid([Window win])`
 
-#### _From v1.1.2_
+#### From v1.1.2
 
 Checks whether the range(s) extracted from the selection for the specified window are actually located within that window's document. This is to work around a quirk in Internet Explorer, which returns a collapsed range within the main document when attempting to retrieve the selection from an iframe which had a collapsed selection prior to losing the focus.
 

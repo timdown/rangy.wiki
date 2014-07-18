@@ -1,4 +1,3 @@
-# A summary of how the Rangy Range and Selection APIs differ from native browser APIs
 
 # How the Rangy Range and Selection APIs differ from native browser APIs
 

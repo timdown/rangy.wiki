@@ -1,16 +1,15 @@
-# 2. Documentation for Range objects in Rangy
 
-[[Documentation Home|Home]] 
+[[Documentation home|Home]] 
 
 # Range objects in Rangy
 
 ## Contents
 
-- [Introduction](#Introduction)
-- [Working with a Rangy Range](#Working_with_a_Rangy_Range)
-- [Creating a Range](#Creating_a_Range)
-- [API: Properties](#Properties)
-- [API: Methods](#Methods)
+  * [Introduction](#Introduction)
+  * [Working with a Rangy Range](#Working_with_a_Rangy_Range)
+  * [Creating a Range](#Creating_a_Range)
+  * [API: Properties](#Properties)
+  * [API: Methods](#Methods)
 
 ## Introduction
 
@@ -24,32 +23,36 @@ You can see a live example of Rangy's range objects in action [here](http://rang
 
 While Rangy's Range objects implement every property and method of DOM Level 2 Ranges, there are some key differences with the specification (and therefore native browser implementations). These come as a consequence of Rangy's goal of providing the same functionality in all supported browsers.
 
-1. **Range objects do not update when the DOM is changed (except when it is a Range method doing the changing).**
-1. None of the properties of a Range object throw an exception when assigned to.
-1. Properties of a detached Range object throw no exceptions when accessed.
+ # *Range objects do not update when the DOM is changed (except when it is a Range method doing the changing).*
+ # None of the properties of a Range object throw an exception when assigned to.
+ # Properties of a detached Range object throw no exceptions when accessed.
 
 None of these should pose a serious problem or affect normal usage, provided you follow some guidelines:
 
-1. Create a new Range whenever there is possibility that some user action or other code has changed the document
-1. Do not try to assign to Range properties (`startContainer`, `endContainer`, `startOffset`, `endOffset`, `commonAncestorContainer` and `collapsed`). There will be no error message and things will probably subsequently go wrong.
+ # Create a new Range whenever there is possibility that some user action or other code has changed the document
+ # Do not try to assign to Range properties (`startContainer`, `endContainer`, `startOffset`, `endOffset`, `commonAncestorContainer` and `collapsed`). There will be no error message and things will probably subsequently go wrong.
 
 ## Creating a Range
 
 The usual way of creating a Range in Rangy is to use the `rangy` object's `createRange()` method. Note that in IE < 9 (and in IE 9 when `rangy.config.preferTextRange` is set to `true`), using this method will break the browser's built-in undo stack.
 
-    var range = rangy.createRange();
+```
+var range = rangy.createRange();
+```
 
 You can also create a range within a document in another window, frame or iframe, a common requirement for a rich text editor:
 
-    var iframe = document.getElementById("foo");
-    var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-    var range = rangy.createRange(iframeDoc);
+```
+var iframe = document.getElementById("foo");
+var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+var range = rangy.createRange(iframeDoc);
+```
 
 There are two related methods for creating a range:
 
 ----
 
-#### `rangy.createNativeRange([[doc|Document]])`
+#### `rangy.createNativeRange([Document doc])`
 
 In IE 6-8, this method creates and returns a `TextRange` object for the specified document. In other browsers, it creates and returns a native browser `Range` object for the document specified.
 
@@ -57,7 +60,7 @@ The `doc` parameter is optional and defaults to the current document.
 
 ----
 
-#### `rangy.createRangyRange([[doc|Document]])`
+#### `rangy.createRangyRange([Document doc])`
 
 This will create a pure JavaScript Range object that does not wrap a native browser Range. This has all the same properties and methods as a range created with `rangy.createRange()` and can be used in exactly the same way. The advantage of this kind of range is that it's guaranteed to behave the same in all browsers, but at the cost of inferior performance.
 
@@ -143,9 +146,9 @@ Sets the end boundary of the range to be immediately after the specified node.
 
 ----
 
-### `setStartAndEnd(Node startNode, Number startOffset[Node endNode](,)[Number endOffset](,))`
+### `setStartAndEnd(Node startNode, Number startOffset[, Node endNode][, Number endOffset])`
 
-#### _From v1.3_
+#### From v1.3
 
 Sets the start and end boundaries of the range.
 
@@ -190,10 +193,10 @@ Collapses the range to either its the start or end boundary, depending on `toSta
 
 Compares a boundary of the current range with a boundary of the specified range and returns -1, 0 or 1 if the current range's boundary is respectively before, equal to or after `range`'s boundary. The boundaries that are compared are determined by `comparisonType` and should be one of the following constants (provided both as properties of every range and also as properties of the `Range` constructor):
 
-- `START_TO_START`: compares the start boundary of both ranges
-- `START_TO_END`: compares the end boundary of the current range to the start boundary of `range`
-- `END_TO_START`: compares the start boundary of the current range to the end boundary of `range`
-- `END_TO_END`: compares the end boundary of both ranges
+ * `START_TO_START`: compares the start boundary of both ranges
+ * `START_TO_END`: compares the end boundary of the current range to the start boundary of `range`
+ * `END_TO_START`: compares the start boundary of the current range to the end boundary of `range`
+ * `END_TO_END`: compares the end boundary of both ranges
 
 ----
 
@@ -231,7 +234,7 @@ Returns a Boolean indicating whether or not it is possible to surround the conte
 
 Moves the content contained within the range into the specified node, which is inserted into the document at the position where the range had been.
 
-Note that this method will throw an error if the range *partially selects* a non-text node. A node is said to be partially selected by a Range if it contains exactly one boundary point of the Range.
+Note that this method will throw an error if the range _partially selects_ a non-text node. A node is said to be partially selected by a Range if it contains exactly one boundary point of the Range.
 
 ----
 
@@ -243,7 +246,7 @@ Returns a new range with identical boundary points to the current range.
 
 ### `isValid()`
 
-#### _From v1.2_
+#### From v1.2
 
 Returns a Boolean that is `true` if the range start and end boundaries are valid, i.e. the boundary container nodes still exist in the document and the boundary offsets are valid for the boundary nodes.
 
@@ -265,7 +268,7 @@ Returns the text contained within the range.
 
 ### `toHtml()`
 
-#### _From v1.2_
+#### From v1.2
 
 Returns a string containing an HTML representation of the range.
 
@@ -275,10 +278,10 @@ Returns a string containing an HTML representation of the range.
 
 Returns a constant representing whether the node is before, after, inside, or surrounding the range. These constants are exposed as properties of every range object and are:
 
-- NODE_BEFORE: the node starts before the range
-- NODE_AFTER: the node ends after the range
-- NODE_BEFORE_AND_AFTER: the node starts before and ends after the range
-- NODE_INSIDE: the node is completely contained within the range
+ * NODE_BEFORE: the node starts before the range
+ * NODE_AFTER: the node ends after the range
+ * NODE_BEFORE_AND_AFTER: the node starts before and ends after the range 
+ * NODE_INSIDE: the node is completely contained within the range
 
 ----
 
@@ -290,7 +293,7 @@ Returns -1, 0, or 1 depending on whether the point represented by the node and o
 
 ### `intersectsOrTouchesRange(Range range)`
 
-#### _From v1.3_
+#### From v1.3
 
 Returns a Boolean indicating whether the current range intersects or touches (i.e. shares a boundary with, start-to-end or end-to-start) the specified range.
 
@@ -310,7 +313,7 @@ Returns a Boolean indicating whether the current range intersects the specified 
 
 ### `intersection(Range range)`
 
-#### _From v1.1_
+#### From v1.1
 
 Returns a Range representing the portion of the document that is contained within both the current range and the specified range or `null` if there is no overlap.
 
@@ -318,7 +321,7 @@ Returns a Range representing the portion of the document that is contained withi
 
 ### `union(Range range)`
 
-#### _From v1.2_
+#### From v1.2
 
 Providing `range` overlaps or touches the current range, returns the smallest possible Range containing the whole of both ranges, or `null` otherwise.
 
@@ -350,7 +353,7 @@ Returns a Boolean indicating whether the range contains the specified node's con
 
 ### `containsNodeText(Node node)`
 
-#### _From v1.2_
+#### From v1.2
 
 Returns a Boolean indicating whether the range contains all of the text (within text nodes) contained within `node`. This is to provide an intuitive means of checking whether a range "contains" a node if you consider the range as just in terms of the text it contains without having to worry about niggly details about range boundaries.
 
@@ -358,7 +361,7 @@ Returns a Boolean indicating whether the range contains all of the text (within 
 
 ### `containsRange(Range range)`
 
-#### _From v1.2_
+#### From v1.2
 
 Returns a Boolean indicating whether the current range completely contains `range`.
 
@@ -394,7 +397,7 @@ Collapses the range to a single point immediately after the specified node.
 
 ----
 
-### `getNodes([[nodeTypes[, Function filter|Array]]])`
+### `getNodes([Array nodeTypes[, Function filter]])`
 
 Returns an array containing all the nodes partially or wholly contained within the range that are of the types specified and satisfy the specified filter. For a collapsed range, this method always returns an empty array. If `nodeTypes` is falsy then nodes of all node types present within the range are returned; if no filter is supplied, all nodes of the specified types are returned.
 
@@ -402,15 +405,17 @@ If supplied, `filter` should be a function that receives a single `Node` paramet
 
 For example, the following will obtain all the text nodes within the document body that contain the word "foo", case insensitively:
 
-    var range = rangy.createRange();
-    range.selectNode(document.body);
-    var textNodes = range.getNodes([3], function(node) {
-        return /\bfoo\b/i.test(node.data);
-    });
+```
+var range = rangy.createRange();
+range.selectNode(document.body);
+var textNodes = range.getNodes([3], function(node) {
+    return /\bfoo\b/i.test(node.data);
+});
+```
 
 ----
 
-### `createNodeIterator([[nodeTypes[, Function filter|Array]]])`
+### `createNodeIterator([Array nodeTypes[, Function filter]])`
 
 Returns an iterator object with methods `next()`, `hasNext()` and `detach()` that iterates over all the nodes partially or wholly contained within the range that are of the types specified and satisfy the specified filter. For a collapsed range, no nodes are iterated. If `nodeTypes` is falsy then nodes of all node types present within the range are returned; if no filter is supplied, all nodes of the specified types are returned.
 
@@ -418,21 +423,23 @@ If supplied, `filter` should be a function that receives a single `Node` paramet
 
 For example, the following will iterate over all the text nodes within the document body that contain the word "foo", case insensitively:
 
-    var range = rangy.createRange();
-    range.selectNode(document.body);
-    var textNode;
-    var it = range.createNodeIterator([3], function(node) {
-        return /\bfoo\b/i.test(node.data);
-    });
-    while ( (textNode = it.next()) ) {
-        console.log(textNode.data);
-    }
+```
+var range = rangy.createRange();
+range.selectNode(document.body);
+var textNode;
+var it = range.createNodeIterator([3], function(node) {
+    return /\bfoo\b/i.test(node.data);
+});
+while ( (textNode = it.next()) ) {
+    console.log(textNode.data);
+}
+```
 
 ----
 
 ### `getDocument()`
 
-#### _From v1.2_
+#### From v1.2
 
 Returns the `Document` element containing the range.
 
@@ -448,17 +455,19 @@ Destroys the range once it is no longer to be used. Any subsequent method calls 
 
 Returns a readable string representation of the range. For example,
 
-    var range = rangy.createRange();
-    range.collapseToPoint(document.body, 0);
-    alert(range.inspect());
+```
+var range = rangy.createRange();
+range.collapseToPoint(document.body, 0);
+alert(range.inspect());
+```
 
-... alerts `[<BODY>:0)](WrappedRange(<BODY>:0,)`
+... alerts `[WrappedRange(<BODY>:0, <BODY>:0)]`
 
 ----
 
 ### `equals(Range range)`
 
-#### _From v1.1_
+#### From v1.1
 
 Returns a Boolean indicating whether the current range's boundaries are identical to those of the specified range (which may be a Rangy Range or a native DOM Range).
 
@@ -466,7 +475,7 @@ Returns a Boolean indicating whether the current range's boundaries are identica
 
 ### `refresh()`
 
-#### _From v1.1_
+#### From v1.1
 
 #### Not available on pure Rangy Ranges created by `rangy.createRangyRange()`
 
@@ -480,10 +489,12 @@ From version 1.2, Rangy exposes a prototype Range object as `rangy.rangePrototyp
 
 For example, the following adds a convenient `insertNodeAtEnd()` method to all ranges:
 
-    rangy.rangePrototype.insertNodeAtEnd = function(node) {
-        var range = this.cloneRange();
-        range.collapse(false);
-        range.insertNode(node);
-        range.detach();
-        this.setEndAfter(node);
-    };
+```
+rangy.rangePrototype.insertNodeAtEnd = function(node) {
+    var range = this.cloneRange();
+    range.collapse(false);
+    range.insertNode(node);
+    range.detach();
+    this.setEndAfter(node);
+};
+```

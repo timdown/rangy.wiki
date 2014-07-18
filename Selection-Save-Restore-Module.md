@@ -1,6 +1,5 @@
-# 6. Documentation for selection save and restore module.
 
-[[Documentation Home|Home]]
+[[Documentation home|Home]]
 
 # Selection save and restore module
 
@@ -14,47 +13,57 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
 Imagine the following HTML containing a selection (denoted below by | characters):
 
-    <p>
-        A cup of |tea and a <b>slice| of cake</b>, please.
-    </p>
+```
+<p>
+    A cup of |tea and a <b>slice| of cake</b>, please.
+</p>
+```
 
 You can save the selection using this Rangy module as follows:
 
-    var savedSel = rangy.saveSelection();
+```
+var savedSel = rangy.saveSelection();
+```
 
 This action adds hidden marker elements into the DOM. An HTML representation of the DOM would now look something like
 
-    <p>
-        A cup of <span id="x"></span>tea and a <b>slice<span id="y"></span> of cake</b>, please.
-    </p>
+```
+<p>
+    A cup of <span id="x"></span>tea and a <b>slice<span id="y"></span> of cake</b>, please.
+</p>
+```
 
 The `id` of these marker elements (`x` and `y` above) are actually randomly generated to be unique.
 
 Now, imagine something happens to this content that will destroy the selection and potentially change the DOM. Provided the marker elements have survived, you can later restore the old selection:
 
-    rangy.restoreSelection(savedSel);
+```
+rangy.restoreSelection(savedSel);
+```
 
 This will also remove the marker elements.
 
 If you've saved a selection but do not need to restore it, you can remove the marker elements:
 
-    rangy.removeMarkers(savedSel);
+```
+rangy.removeMarkers(savedSel);
+```
 
 ## API
 
-### `rangy.saveSelection([[win|Window]])`
+### `rangy.saveSelection([Window win])`
 
 Saves the current selection for the specified window by adding hidden marker elements into the DOM at the beginning and end of the selection (or a single marker element if the selection is an insertion point or caret). If no window is specified, the current window is used.
 
 Returns an object representing the saved selection that may later be passed to `rangy.restoreSelection()`.
 
-**Note**
+*Note*
 
-From version 1.1.2, if this method is called in Internet Explorer for an iframe that has lost the focus and previously had a collapsed selection (caret), the method will abort and return null. Previously, this method would insert a marker in the main document rather than the iframe in such circumstances, which is clearly undesirable. To avoid this happening, call the `focus()` method on the iframe's window before calling `rangy.saveSelection()`. This is due to a quirk in Internet Explorer and doesn't affect any other browser. See [issue 46](https://github.com/timdown/rangy/issues#issue/46) for a discussion.
+From version 1.1.2, if this method is called in Internet Explorer for an iframe that has lost the focus and previously had a collapsed selection (caret), the method will abort and return null. Previously, this method would insert a marker in the main document rather than the iframe in such circumstances, which is clearly undesirable. To avoid this happening, call the `focus()` method on the iframe's window before calling `rangy.saveSelection()`. This is due to a quirk in Internet Explorer and doesn't affect any other browser. See issue 46 for a discussion.
 
 ----
 
-### `rangy.restoreSelection(Object savedSelection[Boolean preserveDirection](,))`
+### `rangy.restoreSelection(Object savedSelection[, Boolean preserveDirection])`
 
 Restores the selection from an object previously returned by `rangy.saveSelection()`. It removes any hidden marker elements created by that method.
 
