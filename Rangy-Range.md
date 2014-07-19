@@ -166,9 +166,6 @@ Sets the range to start and end within `node`, spanning the range between `start
 
 Sets the range to start at offset `startOffset` within node `startNode` and end at offset `endOffset` within node `endNode`. This is identical to `setStart(startNode, startOffset)` followed by `setEnd(endNode, endOffset)`.
 
-
-
-
 ----
 
 ### `selectNode(Node node)`
@@ -415,25 +412,21 @@ var textNodes = range.getNodes([3], function(node) {
 
 ----
 
-### `createNodeIterator([Array nodeTypes[, Function filter]])`
+### `getBookmark([Node containerNode])`
 
-Returns an iterator object with methods `next()`, `hasNext()` and `detach()` that iterates over all the nodes partially or wholly contained within the range that are of the types specified and satisfy the specified filter. For a collapsed range, no nodes are iterated. If `nodeTypes` is falsy then nodes of all node types present within the range are returned; if no filter is supplied, all nodes of the specified types are returned.
+#### From v1.3
 
-If supplied, `filter` should be a function that receives a single `Node` parameter and returns a Boolean value indicating whether the node supplied to the function should be included in the array of nodes returned by `getNodes()`.
+Returns an object with properties `start` and `end` representing the start and end of the range as character offsets relative to the text content of `containerNode`. If `containerNode` is not specified, the current document's `<body>` element is used. The returned object also has a `containerNode` property.
 
-For example, the following will iterate over all the text nodes within the document body that contain the word "foo", case insensitively:
+This method used with `moveToBookmark()` is useful for saving and restoring a range when radical changes are being made to an element's DOM that don't affect the element's text. One example is changing the element's `innerHTML` property.
 
-```
-var range = rangy.createRange();
-range.selectNode(document.body);
-var textNode;
-var it = range.createNodeIterator([3], function(node) {
-    return /\bfoo\b/i.test(node.data);
-});
-while ( (textNode = it.next()) ) {
-    console.log(textNode.data);
-}
-```
+----
+
+### `moveToBookmark(Object bookmark)`
+
+#### From v1.3
+
+Moves a range to a previously saved bookmark returned by `getBookmark()`.
 
 ----
 
@@ -447,7 +440,7 @@ Returns the `Document` element containing the range.
 
 ### `detach()`
 
-Destroys the range once it is no longer to be used. Any subsequent method calls to a detached range will throw an error.
+From version 1.3, in line with the DOM4 specification, this method does nothing.
 
 ----
 
