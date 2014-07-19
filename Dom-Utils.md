@@ -1,7 +1,5 @@
 # DOM-related utility functions
 
-# DOM-related utility functions
-
 Rangy uses some DOM helper functions internally, and provides these functions to other code via `rangy.dom`.
 
 ----
@@ -12,7 +10,8 @@ Constructor function that creates an object representing a position within a doc
 
 `DomPosition` objects have the following methods:
 
-- `inspect()`: returns a string representation of the position, such as `[- `equals(DomPosition pos)`: returns a Boolean indicating whether this position is identical to the specified position.
+* `inspect()`: returns a string representation of the position, such as `[DomPosition(<P>:1)]`.
+* `equals(DomPosition pos)`: returns a Boolean indicating whether this position is identical to the specified position.
 
 ----
 
@@ -28,7 +27,7 @@ Returns a reference to the body element of the specified document.
 
 ----
 
-### `rangy.dom.getClosestAncestorIn(Node node, Node ancestor[, Boolean selfIsAncestor](DomPosition(<P>:1)]`.))`
+### `rangy.dom.getClosestAncestorIn(Node node, Node ancestor[, Boolean selfIsAncestor])`
 
 Returns a reference to the outermost node contained within `ancestor` that is an ancestor of `node`. Whether `node` is considered an ancestor of itself and is therefore a valid return value is determined by `selfIsAncestor`.
 
@@ -102,7 +101,7 @@ Splits a character node into two at the character index specified by `index` and
 
 ### `rangy.dom.getIframeWindow(Element iframeEl)`
 
-#### _From v1.1_
+#### From v1.1
 
 Returns the Window object for the specified `<iframe>` element.
 
@@ -110,6 +109,6 @@ Returns the Window object for the specified `<iframe>` element.
 
 ### `rangy.dom.getIframeDocument(Element iframeEl)`
 
-#### _From v1.1_
+#### From v1.1
 
 Returns the Document object for the specified `<iframe>` element.
