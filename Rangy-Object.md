@@ -16,7 +16,8 @@ An object containing configuration properties:
   * `alertOnFail` (*from v1.3*): Boolean indicating whether to show an alert when Rangy fails to initialize. Defaults to `true`.
   * `alertOnWarn`: Boolean indicating whether Rangy's warning messages, which are usually sent to the browser's console (if present), are also alerted to the user. Defaults to `false`.
   * `checkSelectionRanges`: Boolean indicating whether any range added to a Rangy Selection is checked as it is added. See the [addRange() documentation](RangySelection#addRange(Range_range)) for details. Defaults to `true`.
-  * `rangy.config.preferTextRange` (*from v1.2*): Boolean indicating whether legacy `TextRange` and `document.selection` objects should be used internally rather than standard Range and Selection objects in browsers that have both (IE 9 and above). Set this option to `true` if you need Rangy in IE 9 and above to behave the same as in previous versions of IE. Defaults to `false`.
+  * `preferTextRange` (*from v1.2*): Boolean indicating whether legacy `TextRange` and `document.selection` objects should be used internally rather than standard Range and Selection objects in browsers that have both (IE 9 and above). Set this option to `true` if you need Rangy in IE 9 and above to behave the same as in previous versions of IE. Defaults to `false`.
+  * `autoInitialize` (*from v1.3*): Boolean indicating whether Rangy should automatically initialize when the document loads. Defaults to `true`. This value can also be set using a global variable called `rangyAutoInitialize`.
 
 ----
 

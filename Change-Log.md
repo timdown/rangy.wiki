@@ -1,6 +1,18 @@
-
 # Change log
 
+*16 July 2014*
+
+Rangy1.3alpha.20140716 released. Contains minor enhancements and bugfixes and some changes to bring Range implementation in line with DOM4:
+
+  * detach() is now a no-op
+  * `RangeException` is gone; it's all `DOMException`s now.
+
+----
+*6 July 2014*
+
+Rangy 1.3alpha.20140706 released. This version fixes issue 184, issue 186, issue 199 and issue 202.
+
+----
 *28 November 2013*
 
 Rangy 1.3alpha.799 released. This version fixes issue 174, issue 176, issue 177, issue 188, issue 189 and issue 190.
