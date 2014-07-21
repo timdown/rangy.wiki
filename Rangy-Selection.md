@@ -1,16 +1,15 @@
-
 [[Documentation home|Home]] 
 
 # Selection objects in Rangy
 
 ## Contents
 
-  * [Introduction](#Introduction)
-  * [Getting hold of the selection](#Getting_hold_of_the_selection)
-  * [Working with a Rangy selection](#Working_with_a_Rangy_selection)
-  * [Control selections in Internet Explorer section](#Control_selections_in_Inter`net_Explorer)
-  * [API: Properties](#Properties)
-  * [API: Methods](#Methods)
+  * [Introduction](#introduction)
+  * [Getting hold of the selection](#getting-hold-of-the-selection)
+  * [Working with a Rangy selection](#working-with-a-rangy-selection)
+  * [Control selections in Internet Explorer section](#control-selections-in-internet-explorer)
+  * [API: Properties](#properties)
+  * [API: Methods](#methods)
 
 ## Introduction
 
