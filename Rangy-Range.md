@@ -1,15 +1,14 @@
-
 [[Documentation home|Home]] 
 
 # Range objects in Rangy
 
 ## Contents
 
-  * [Introduction](#Introduction)
-  * [Working with a Rangy Range](#Working_with_a_Rangy_Range)
-  * [Creating a Range](#Creating_a_Range)
-  * [API: Properties](#Properties)
-  * [API: Methods](#Methods)
+  * [Introduction](#introduction)
+  * [Working with a Rangy Range](#working-with-a-rangy-range)
+  * [Creating a Range](#creating-a-range)
+  * [API: Properties](#properties)
+  * [API: Methods](#methods)
 
 ## Introduction
 
