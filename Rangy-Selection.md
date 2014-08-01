@@ -239,6 +239,16 @@ Returns an array containing all the ranges within the selection.
 
 ----
 
+### `getNativeTextRange()`
+
+#### From v1.3
+
+Returns a native `TextRange` object representing the selection in browsers that support `TextRange` (which means Internet Explorer).
+
+This is particularly designed for IE 11 which drops support for `document.selection` but retains support for `TextRange`, which has useful methods not supported by DOM `Range`.
+
+----
+
 ### `setSingleRange(Range range)`
 
 Replaces the current selection with the specified range.
