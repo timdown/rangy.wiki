@@ -30,7 +30,7 @@ The `type` parameter determines which algorithm is used for converting ranges to
 
   * *textContent*: A simple algorithm for generating character offsets from ranges based on all the text node content in the document. This approach has the advantage of being fast and reliable but the disadvantages of being susceptible to any changes to text nodes within the DOM, including collapsed white space characters and those in hidden element, and of being much less likely to generate offsets that work in a browser other than the one in which they were created.
 
-  * *TextRange*: If this value is used, the [[TextRange module|Text Range Module]] must be loaded. This is a more complicated approach. It has the advantage of being designed to take into account only characters that are visible on the page, making it more resilient to insignificant DOM changes and more likely to generate offsets that work in browsers other than the one in which they were created. However, it is slow. Very slow on large DOM.
+  * *TextRange*: If this value is used, the [[TextRange module|Text Range Module]] must be loaded. This is a more complicated approach. It has the advantage of being designed to take into account only characters that are visible on the page, making it more resilient to insignificant DOM changes and more likely to generate offsets that work in browsers other than the one in which they were created. However, it is slow. *Very* slow on a large DOM.
 
 The default is "textContent".
 
@@ -38,7 +38,7 @@ The default is "textContent".
 
 ## Highlighter API
 
-### `addClassApplier(CSSClassApplier applier)`
+#### `addClassApplier(CSSClassApplier applier)`
 
 Adds a [[class applier|Class Applier Module]] that this highlighter can use to display highlights.
 
