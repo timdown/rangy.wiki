@@ -38,7 +38,7 @@ The default is "textContent".
 
 ## Highlighter API
 
-### `addClassApplier(CSSClassApplier applier)`
+### `addClassApplier(ClassApplier applier)`
 
 Adds a [[class applier|Class Applier Module]] that this highlighter can use to display highlights.
 
