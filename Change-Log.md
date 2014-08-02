@@ -2,7 +2,7 @@
 
 *1 August 2014*
 
-Rangy1.3alpha.20140801 released.  Contains minor enhancements and bugfixes:
+Rangy 1.3alpha.20140801 released.  Contains minor enhancements and bugfixes:
                                  
   * AMD support (I think)
   * Suppressed "Discontiguous selection is not supported" errors in Chrome
@@ -15,7 +15,7 @@ Rangy1.3alpha.20140801 released.  Contains minor enhancements and bugfixes:
 ----
 *16 July 2014*
 
-Rangy1.3alpha.20140716 released. Contains minor enhancements and bugfixes and some changes to bring Range implementation in line with DOM4:
+Rangy 1.3alpha.20140716 released. Contains minor enhancements and bugfixes and some changes to bring Range implementation in line with DOM4:
 
   * detach() is now a no-op
   * `RangeException` is gone; it's all `DOMException`s now.
