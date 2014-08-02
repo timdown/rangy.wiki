@@ -9,7 +9,7 @@ Provides an API for adding, removing, serializing and deserializing highlights f
 
 Keeping track of highlight positions is done using a character offset-based technique.
 
-Highlighting is done using the [[CSSClassApplier module|Class Applier Module]] module.
+Highlighting is done using the [[class applier module|Class Applier Module]] module.
 
 You can see a live example of this module in action [here](http://rangy.googlecode.com/svn/trunk/demos/highlighter.html).
 

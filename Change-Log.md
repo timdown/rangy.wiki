@@ -1,5 +1,18 @@
 # Change log
 
+*1 August 2014*
+
+Rangy1.3alpha.20140801 released.  Contains minor enhancements and bugfixes:
+                                 
+  * AMD support (I think)
+  * Suppressed "Discontiguous selection is not supported" errors in Chrome
+  * Renamed rangy-cssclassapplier.js to rangy-classapplier.js
+  * Added rangy.config.autoInitialize config option. Default is true
+  * Added getNativeTextRange() method to selection
+  * Modules now initialize automatically if core has already initialized
+  * Build script now works on non-Windows platforms
+  
+----
 *16 July 2014*
 
 Rangy1.3alpha.20140716 released. Contains minor enhancements and bugfixes and some changes to bring Range implementation in line with DOM4:
