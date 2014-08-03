@@ -1,8 +1,13 @@
 # Change log
 
+*4 August 2014*
+
+Rangy 1.3alpha.20140804 released. Fixed bug that meant all modules were broken in the last release.
+
+----
 *1 August 2014*
 
-Rangy 1.3alpha.20140801 released.  Contains minor enhancements and bugfixes:
+Rangy 1.3alpha.20140801 released. Contains minor enhancements and bugfixes:
                                  
   * AMD support (I think)
   * Suppressed "Discontiguous selection is not supported" errors in Chrome
