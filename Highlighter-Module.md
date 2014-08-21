@@ -44,12 +44,17 @@ Adds a [[class applier|Class Applier Module]] that this highlighter can use to d
 
 ----
 
-### `highlightSelection(string className[, Selection selection])`
+### `highlightSelection(string className[, Object options])`
 
-Highlights the current selection (or `selection`, if supplied), applying the class `className`. Any existing highlights that overlap the selection are merged into the new highlight, even if they are not using the same class.
+Highlights the current selection (or `options.selection`, if supplied), applying the class `className`. Any existing highlights that overlap the selection are merged into the new highlight, even if they are not using the same class.
 
 A class applier for `className` must have previously been added to the highlighter using the `addClassApplier()` method.
 
+Each property of the (optional) `options` parameter object is optional and uses the appropriate default value if not specified. The available properties are:
+
+  * `selection`: The Rangy selection object to use for the new highlight. Defaults to the current selection in the document in which Rangy is running.
+  * `exclusive`: Boolean. When set to `true`, this property prevents overlapping highlights. Defaults to `true`.
+  
 ----
 
 ### `unhighlightSelection([Selection selection])`

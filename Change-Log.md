@@ -1,5 +1,14 @@
 # Change log
 
+*22 August 2014*
+
+Rangy 1.3.0-alpha.20140822 released. Added support for Browserify and Bower plus minor enhancements and bugfixes:
+
+  * Fixed AMD issue #230
+  * Rangy now auto-initializes if the document has already loaded and `rangy.config.autoInitialize` is true (thanks to Philip Peitsch)
+  * Added `exclusive` option to highlighter module when highlighting and improved merging of highlights from pull request #228 (thanks to Vittorio)
+
+----
 *4 August 2014*
 
 Rangy 1.3alpha.20140804 released. Fixed bug that meant all modules were broken in the last release.
@@ -12,8 +21,8 @@ Rangy 1.3alpha.20140801 released. Contains minor enhancements and bugfixes:
   * AMD support (I think)
   * Suppressed "Discontiguous selection is not supported" errors in Chrome
   * Renamed rangy-cssclassapplier.js to rangy-classapplier.js
-  * Added rangy.config.autoInitialize config option. Default is true
-  * Added getNativeTextRange() method to selection
+  * Added `rangy.config.autoInitialize` config option. Default is true
+  * Added `getNativeTextRange()` method to selection
   * Modules now initialize automatically if core has already initialized
   * Build script now works on non-Windows platforms
   
