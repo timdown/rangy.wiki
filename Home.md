@@ -15,7 +15,7 @@ The following are the core Rangy objects:
 Rangy also comes with optional modules, each of which comes in a separate .js file. Current modules are:
 
   * [[Selection save and restore|Selection Save Restore Module]]
-  * [[CSS class apply and remove to/from selection|Class Applier Module]]
+  * [[Class apply and remove to/from selection|Class Applier Module]]
   * [[Selection and Range serialization|Serializer Module]]
   * [[Text-based extensions to selection and range|Text Range Module]]
   * [[Highlighter module prividing an API for creating, serializing and deserializing text highlights|Highlighter Module]]

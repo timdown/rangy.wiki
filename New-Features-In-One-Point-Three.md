@@ -31,7 +31,8 @@ The file name in the latest Rangy build is now rangy-classapplier.js rather than
 ### Additions and enhancements
 
   * AMD support
-  
+  * Bower support via [rangy-release](https://github.com/timdown/rangy-release) repository
+  * Browserify support
   * Rangy's main entry functions are now much more permissive. For example, `rangy.createRange()` and `rangy.getSelection()` and all related methods now accept a `Window`, `Document` or iframe element
   * Added `setStartAndEnd()` convenience method to Range
   * Added `getBookmark()` and `moveToBookmark()` methods to Range
