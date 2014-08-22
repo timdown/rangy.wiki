@@ -2,6 +2,11 @@
 
 *22 August 2014*
 
+Rangy 1.3.0-alpha.20140822.2 released. Fixed issue #241.
+
+----
+*22 August 2014*
+
 Rangy 1.3.0-alpha.20140822 released. Added support for Browserify and Bower plus minor enhancements and bugfixes:
 
   * Fixed AMD issue #230
