@@ -72,7 +72,7 @@ If `count` is negative, the range is collapsed to the start, otherwise it is col
 
 ### `expand(String unit[, Object options])`
 
-Expands the range to encompass complete all units that it currently contains or partially contains. `unit` must be one of "word" and "character", although this method is only really useful for words. If "character" is specified, this method is identical to calling `moveEnd("character", 1)`.
+Expands the range to completely encompass all units that it currently contains or partially contains. `unit` must be one of "word" and "character", although this method is only really useful for words. If "character" is specified, this method is identical to calling `moveEnd("character", 1)`.
 
 `options` is an optional object that governs how the range boundary move handles particular cases. It may have any combination of the following properties:
 
@@ -143,7 +143,7 @@ See Range `move()` documentation for details.
 
 ### `expand(String unit[, Object options])`
 
-Expands the selection to encompass complete all units that it currently contains or partially contains. See Range `expand()` documentation for details.
+Expands the selection to completely encompass all units that it currently contains or partially contains. See Range `expand()` documentation for details.
 
 If the selection was originally backward then the expanded selection will also be backward, if programmatic creation of backward ranges is supported by the browser (in practice this means all major browsers except IE).
 
