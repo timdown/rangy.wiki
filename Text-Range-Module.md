@@ -39,6 +39,7 @@ Optional object used in options objects in several methods below. It governs tre
  * `includeBlockContentTrailingSpace`: Boolean specifying whether to consider a trailing space within a block as a space.
  * `includeSpaceBeforeBr`: Boolean specifying whether to consider a inline space immediately preceding a `<br>` element as a space. Default is `true`.
  * `includePreLineTrailingSpace`: Boolean specifying whether to consider a trailing space immediately preceding a line break within an element whose `white-space` CSS property is set to `pre-line`. Default is `true`.
+ * `ignoreCharacters`: String containing characters that should be ignored. This can be used t o ignore zero-width space characters, for example. Default is `""`.
 
 ----
 

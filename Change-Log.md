@@ -1,5 +1,16 @@
 # Change log
 
+*25 August 2014*
+
+Rangy 1.3.0-alpha.20140825 released. Includes a new feature:
+
+  * `ignoreCharacters` option added to `characterOptions` used in TextRange module (issue #198)
+
+Bugs fixed:
+
+  * Global object issue #242
+
+----
 *22 August 2014*
 
 Rangy 1.3.0-alpha.20140822.2 released. Fixed issue #241.
