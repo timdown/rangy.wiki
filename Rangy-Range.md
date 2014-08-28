@@ -425,7 +425,7 @@ This method used with `moveToBookmark()` is useful for saving and restoring a ra
 
 #### From v1.3
 
-Moves a range to a previously saved bookmark returned by `getBookmark()`.
+Moves a range to a bookmark object such as a previously saved bookmark returned by `getBookmark()`. You can create your own bookmark object with properties `containerNode`, `start` and `end` as described above.
 
 ----
 
