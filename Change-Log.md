@@ -1,5 +1,19 @@
 # Change log
 
+*21 September 2014*
+
+Rangy 1.3.0-alpha.20140921 released. Fixes the following issues:
+
+  * Pull request #246: `findText()` bug when using regex (thanks to Ben Demboski)
+  * Issue #248: IE 8 initializing too early
+  * Issue #249: Error when using `selection` option in `highlightSelection()`
+
+----
+*27 August 2014*
+
+Rangy 1.3.0-alpha.20140827 released. Internal tidying. No functional changes.
+
+----
 *25 August 2014*
 
 Rangy 1.3.0-alpha.20140825 released. Includes a new feature:
