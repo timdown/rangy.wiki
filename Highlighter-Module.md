@@ -54,7 +54,7 @@ Each property of the (optional) `options` parameter object is optional and uses 
 
   * `selection`: The Rangy selection object to use for the new highlight. Defaults to the current selection in the document in which Rangy is running.
   * `exclusive`: Boolean. When set to `true`, this property prevents overlapping highlights. Defaults to `true`.
-  * `containerElementId`: String. When specified, the highlight created is rooted in the element with this `id`, meaning that changes to other parts of the DOM cannot affect this highlight.
+  * `containerElementId`: String. When specified, the highlight created is scoped to the element with this `id`, meaning that changes to other parts of the DOM cannot affect this highlight.
  
 ----
 
@@ -84,4 +84,4 @@ Recreates highlights that were previously serialized using the `serialize()` met
 
 ### `getHighlightForElement(Element el)`
 
-Retrieves the highlight object that contains the contents of element `el`.
+Retrieves the `Highlight` object that contains the contents of element `el`.
