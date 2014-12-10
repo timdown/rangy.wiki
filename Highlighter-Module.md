@@ -28,7 +28,7 @@ Creates and returns a `Highlighter` object for the DOM `Document` object. If non
 
 The `type` parameter determines which algorithm is used for converting ranges to and from character offsets. It can have either of the following values:
 
-  * *textContent*: A simple algorithm for generating character offsets from ranges based on all the text node content in the document. This approach has the advantage of being fast and reliable but the disadvantages of being susceptible to any changes to text nodes within the DOM, including collapsed white space characters and those in hidden element, and of being much less likely to generate offsets that work in a browser other than the one in which they were created.
+  * *textContent*: A simple algorithm for generating character offsets from ranges based on all the text node content in the document. This approach has the advantage of being fast and reliable but the disadvantages of being susceptible to any changes to text nodes within the DOM, including collapsed white space characters and those in hidden elements, and of being much less likely to generate offsets that work in a browser other than the one in which they were created.
 
   * *TextRange*: If this value is used, the [[TextRange module|Text Range Module]] must be loaded. This is a more complicated approach. It has the advantage of being designed to take into account only characters that are visible on the page, making it more resilient to insignificant DOM changes and more likely to generate offsets that work in browsers other than the one in which they were created. However, it is slow. *Very* slow on a large DOM.
 
@@ -54,7 +54,8 @@ Each property of the (optional) `options` parameter object is optional and uses 
 
   * `selection`: The Rangy selection object to use for the new highlight. Defaults to the current selection in the document in which Rangy is running.
   * `exclusive`: Boolean. When set to `true`, this property prevents overlapping highlights. Defaults to `true`.
-  
+  * `containerElementId`: String. When specified, the highlight created is rooted in the element with this `id`, meaning that changes to other parts of the DOM cannot affect this highlight.
+ 
 ----
 
 ### `unhighlightSelection([Selection selection])`
@@ -77,4 +78,10 @@ Serializes all highlights into a single string. This string may be passed into t
 
 ### `deserialize(string serialized)`
 
-Recreates highlights that were previously serialized using the `serialize()` method. 
+Recreates highlights that were previously serialized using the `serialize()` method.
+
+----
+
+### `getHighlightForElement(Element el)`
+
+Retrieves the highlight object that contains the contents of element `el`.
