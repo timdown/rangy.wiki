@@ -18,7 +18,7 @@ Rangy also comes with optional modules, each of which comes in a separate .js fi
   * [[Class apply and remove to/from selection|Class Applier Module]]
   * [[Selection and Range serialization|Serializer Module]]
   * [[Text-based extensions to selection and range|Text Range Module]]
-  * [[Highlighter module prividing an API for creating, serializing and deserializing text highlights|Highlighter Module]]
+  * [[Highlighter module providing an API for creating, serializing and deserializing text highlights|Highlighter Module]]
 
 ## Other documentation
 
