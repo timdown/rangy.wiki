@@ -22,14 +22,14 @@ You can see a live example of Rangy's range objects in action [here](http://rang
 
 While Rangy's Range objects implement every property and method of DOM Level 2 Ranges, there are some key differences with the specification (and therefore native browser implementations). These come as a consequence of Rangy's goal of providing the same functionality in all supported browsers.
 
- # *Range objects do not update when the DOM is changed (except when it is a Range method doing the changing).*
- # None of the properties of a Range object throw an exception when assigned to.
- # Properties of a detached Range object throw no exceptions when accessed.
+1. *Range objects do not update when the DOM is changed (except when it is a Range method doing the changing).*
+2. None of the properties of a Range object throw an exception when assigned to.
+3. Properties of a detached Range object throw no exceptions when accessed.
 
 None of these should pose a serious problem or affect normal usage, provided you follow some guidelines:
 
- # Create a new Range whenever there is possibility that some user action or other code has changed the document
- # Do not try to assign to Range properties (`startContainer`, `endContainer`, `startOffset`, `endOffset`, `commonAncestorContainer` and `collapsed`). There will be no error message and things will probably subsequently go wrong.
+1. Create a new Range whenever there is possibility that some user action or other code has changed the document
+2. Do not try to assign to Range properties (`startContainer`, `endContainer`, `startOffset`, `endOffset`, `commonAncestorContainer` and `collapsed`). There will be no error message and things will probably subsequently go wrong.
 
 ## Creating a Range
 
