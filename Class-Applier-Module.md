@@ -19,7 +19,8 @@ You can see a live example of this module in action [here](http://rangy.googleco
     });
 </script>
 
-<input type="button" value="Toggle someClass on selection" onclick="applier.toggleSelection();">
+<input type="button" value="Toggle someClass on selection"
+       onclick="applier.toggleSelection();">
 ```
 
 ## API
@@ -45,7 +46,7 @@ Creates and returns a `ClassApplier` object. Elements created by this object are
 - In Internet Explorer <= 7 and emulation modes in later versions, `getAttribute()` and `setAttribute()` do not behave properly: they get/set a property rather than an attribute. This means that, for example, trying to add an event handler attribute such as `onclick` or an attribute represented by an object property such as `style` in `elementAttributes` will work inconsistently between IE <= 7 and other browsers. Rangy makes no attempt to correct for this.
 - There is a special case in `elementProperties` for `style`: all properties of the `style` property in `elementProperties` are copied to the element.
 - `className` is also a special case in `elementProperties`: you can use it to add extra classes to elements created by Rangy. Don't include the main class for the applier.
-- Don't try to `class` and `className` in `elementAttributes`. They will be ignored.
+- Don't try to set `class` or `className` in `elementAttributes`. They will be ignored.
 
 ## ClassApplier API
 
