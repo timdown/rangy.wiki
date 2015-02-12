@@ -1,5 +1,11 @@
 # Change log
 
+*22 January 2015*
+
+Rangy 1.3.0-alpha.20140921 released. Fixes various minor issues, mostly in the Class Applier module
+Change Bower package name from rangy-official to rangy (thanks to Dom Barker for releasing the "rangy" package name)
+
+----
 *21 September 2014*
 
 Rangy 1.3.0-alpha.20140921 released. Fixes the following issues:
