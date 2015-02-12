@@ -3,7 +3,7 @@
 
 # Class Applier Module
 
-This module adds, removes and toggles classes on all text nodes within a Range or Selection.
+This module adds, removes and toggles classes on all text nodes and optionally empty elements within a Range or Selection.
 
 You can see a live example of this module in action [here](http://rangy.googlecode.com/svn/trunk/demos/cssclassapplier.html).
 
@@ -15,7 +15,7 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
     window.onload = function() {
         rangy.init();
-        applier = rangy.createClassApplier("someClass", {normalize: true});
+        applier = rangy.createClassApplier("someClass");
     });
 </script>
 
@@ -27,19 +27,25 @@ You can see a live example of this module in action [here](http://rangy.googleco
 ### `rangy.createClassApplier(String theClass[, Object options[, Array tagNames]])`
 
 #### `options` parameter new in v1.2
-#### `tagNames` parameter new in v1.1
+#### `tagNames` parameter new in v1.1 (deprecated in favour of `tagNames` options from 1.2)
 
 Creates and returns a `ClassApplier` object. Elements created by this object are given the class `theClass`. Each property of the `options` parameter object is optional and uses the appropriate default value if not specified. The available properties are:
 
   * `elementTagName`: The tag name of the element to use for surrounding text. This may be any inline element that may contain text. The default is "span".
-  * `elementProperties`: An object containing properties that are copied to each element created to surround text
-  * `ignoreWhiteSpace`: Boolean value indicating whether to ignore insignificant white space text nodes (such as a line break and/or indentation between `<p>` tags in the HTML source of the page). The default is `true`.
+  * `elementProperties`: An object containing properties that are copied to each element created to surround text.
+  * `elementAttributes`: An object containing attributes that are copied to each element created to surround text.
+  * `ignoreWhiteSpace`: Boolean value indicating whether to ignore (i.e. not to wrap) insignificant white space text nodes (such as a line break and/or indentation between `<p>` tags in the HTML source of the page). The default is `true`.
   * `applyToEditableOnly`: Boolean value indicating whether to only apply the class to editable content (`contentEditable` true or `designMode` "on"). The default is `false`.
-  * `normalize`: Boolean value indicating whether the `ClassApplier` will merge adjacent text nodes and adjacent spans marked with its own unique class whenever it acts on a range or selection. As per the `normalize` function parameter in Rangy 1.1.
+  * `tagNames`: a list of tag names corresponding to elements to which the class can be applied. This may either be an array (such as `["span", "b", "strong", "a"]`) or a comma-separated string (such as `"span, b, strong, a"`). If omitted, the default is `"span"`. You may alternatively specify `"*"` to indicate that the class may be applied to any element. However, block level elements (such as `<p>` and `<div>`) are ignored: when an element is partially selected, Rangy splits and copies the element, and if the element is block level, the layout will change.
+  * `normalize`: Boolean value indicating whether the `ClassApplier` will merge adjacent text nodes and adjacent spans marked with its own unique class whenever it acts on a range or selection. The default is `true`.
 
-From version 1.1, you can also specify a list of tag names corresponding to elements to which the class can be applied. This may either be an array (such as `["span", "b", "strong", "a"]`) or a comma-separated string (such as `"span, b, strong, a"`). If omitted, the default is `"span"`. You may alternatively specify `"*"` to indicate that the class may be applied to any element that may contain text. This is not recommended, however: when an element is partially selected, Rangy splits and copies the element, and if that element is block level (such as `<p>`), it will change the layout. This is a limitation that will likely be rectified in a future version.
+## Notes on `elementProperties` and `elementAttributes`
 
-Note that prior to version 1.1, elements created by a ClassApplier  object were given an additional class unique to the object whose purpose is to identify elements that the object may interact with. Thanks to improvements to this module, this no longer happens in version 1.1.
+- When using both `elementProperties` and `elementAttributes`, avoid setting the same property/attribute in both. Changing an attribute usually sets a property. Changing a property sometimes sets an attribute. Rangy does not check for this, so doing so will almost certainly lead to some kind of undesirable behaviour.
+- In Internet Explorer <= 7 and emulation modes in later versions, `getAttribute()` and `setAttribute()` do not behave properly: they get/set a property rather than an attribute. This means that, for example, trying to add an event handler attribute such as `onclick` or an attribute represented by an object property such as `style` in `elementAttributes` will work inconsistently between IE <= 7 and other browsers. Rangy makes no attempt to correct for this.
+- There is a special case in `elementProperties` for `style`: all properties of the `style` property in `elementProperties` are copied to the element.
+- `className` is also a special case in `elementProperties`: you can use it to add extra classes to elements created by Rangy. Don't include the main class for the applier.
+- Don't try to `class` and `className` in `elementAttributes`. They will be ignored.
 
 ## ClassApplier API
 
