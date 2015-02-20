@@ -105,7 +105,7 @@ The listener function is passed a single parameter, which is a reference to the 
 
 ----
 
-### `rangy.createMissingNativeApi()`
+### `rangy.shim()`
 
 Provides implementations of `document.createRange()` and `window.getSelection()` in browsers that don't have them (primarily Internet Explorer 6-8). It creates a `window.getSelection()` method that returns a Rangy selection and creates a `document.createRange()` method that creates a Rangy range. In browsers that have these methods already, nothing happens. Therefore in theory you could call `rangy.createMissingNativeApi()` and existing Range/Selection manipulation code will magically start working in IE 6-8.
 
@@ -113,6 +113,12 @@ However, this is not the preferred way of using Rangy:
 
   * Involves modifying host objects (`window` and `document`), which is generally a bad idea;
   * IE gets Rangy Range and Selection objects, which [[behave slightly differently to native objects|How Rangy Differs From Native Apis]], while other browsers keep their variously bug-ridden native Range and Selection objects, meaning that things will not necessarily work uniformly. However, in many cases it may well be good enough.
+
+----
+
+### `rangy.createMissingNativeApi()`
+
+Alias for `rangy.shim()`.
 
 ----
 
