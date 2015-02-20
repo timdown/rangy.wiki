@@ -169,13 +169,59 @@ Sets the range to start at offset `startOffset` within node `startNode` and end 
 
 ### `selectNode(Node node)`
 
-Moves the range to encompass the specified node.
+Moves the range boundary points to encompass the specified node. `startContainer` and `endContainer` are set to the node's `parentNode`; defining `i` to be the index of `node` within its parent, `startOffset` is set to `i` and `endOffset` is set to `i + 1`.
+
+For example, in the HTML below:
+
+```
+<p>Watford's all-time top scorer is <b id="luther">Luther Blissett</b> with 186 goals.</p>
+```
+
+... you could create a range that encompassed the `<b>` element:
+
+```
+var range = rangy.createRange();
+var b = document.getElementById("luther");
+range.selectNode(b);
+```
+
+`startContainer` and `endContainer` are both references to the `<p>` element. `startOffset` is 1 and `endOffset` is 2.
 
 ----
 
 ### `selectNodeContents(Node node)`
 
 Moves the range to encompass the contents of the specified node.
+
+In all cases, `startContainer` and `endContainer` are set to `node`.
+
+In the case of a node that can have child nodes (such as an element), the start boundary is placed immediately before the first child of `node` and the end boundary immediately after the last child of `node`, meaning that `startOffset` is set to 0 and `endOffset` to `node.childNodes.length`.
+
+For a node that cannot have child nodes (such as a text node), the start boundary is placed at the start of the node's text and the end boundary at the end of the node's text, meaning that `startOffset` is set to 0 and `endOffset` to `node.length`.
+
+For example, in the HTML below:
+
+```
+<p>Watford's all-time top scorer is <b id="luther">Luther Blissett</b> with 186 goals.</p>
+```
+
+... you could create a range that encompassed the contents of the `<b>` element:
+
+```
+var range = rangy.createRange();
+var b = document.getElementById("luther");
+range.selectNodeContents(b);
+```
+
+`startContainer` and `endContainer` are both references to the `<b>` element. `startOffset` is 0 and `endOffset` is 1.
+
+Calling `selectNodeContents()` with the text node inside the `<b>` element:
+
+```
+range.selectNodeContents(b.firstChild);
+```
+
+`startContainer` and `endContainer` are both references to the text node. `startOffset` is 0 and `endOffset` is 15.
 
 ----
 
