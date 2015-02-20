@@ -20,4 +20,4 @@ This is also simply solved: do not attempt to interact with a detached Range.
 
 ## Selections
 
-Rangy's `Selection` object is missing `modify()`, `setBaseAndExtent()` and `extend()` methods. This is because for `modify()`, the use case is better supplied by the [[TextRange module|TextRange Module]], and for other two methods, it is not possible to implement these in Internet Explorer up to and including version 11.
+Rangy's `Selection` object is missing `modify()`, `setBaseAndExtent()` and `extend()` methods. This is because for `modify()`, the use case is better supplied by the [[TextRange module|Text Range Module]], and for other two methods, it is not possible to implement these in Internet Explorer up to and including version 11.
