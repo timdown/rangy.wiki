@@ -266,6 +266,22 @@ Returns a Boolean indicating whether the selection contains (or partially contai
 
 ----
 
+### `saveRanges()`
+
+#### From v1.3
+
+Returns an object containing an array containing copies of the selection's ranges and a direction. This can be passed into `restoreRanges()` later to restore a previously saved selection state.
+
+----
+
+### `restoreRanges(saved)`
+
+#### From v1.3
+
+Restores the selection to a previous state represented by `saved`. `saved` should previously have been returned by a call to `saveRanges()`.
+
+----
+
 ### `detach()`
 
 Detaches the selection from its associated `Window` object and renders it unusable. You should call this method when you no longer need the selection.
