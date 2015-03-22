@@ -35,11 +35,11 @@ var sel = rangy.getSelection();
 
 Note that in IE < 9 (and in IE 9 when `rangy.config.preferTextRange` is set to `true`), using this and other selection methods may break the browser's built-in undo stack.
 
-You can also obtain a selection for a document within another window, frame or iframe, a common requirement for browser-based rich text editors (note: `rangy.getIframeSelection()` was added in v1.1):
+You can also obtain a selection for a document within another window, frame or iframe, a common requirement for browser-based rich text editors:
 
 ```
 var iframe = document.getElementById("foo");
-var sel = rangy.getIframeSelection(iframe);
+var sel = rangy.getSelection(iframe);
 ```
 
 To move the selection to encompass the contents of an element:
@@ -52,7 +52,7 @@ var sel = rangy.getSelection();
 sel.setSingleRange(range);
 ```
 
-`setSingleRange()` is a convenience method in Rangy not present in browser selection objects. It saves the need to call `sel.removeAllRanges()` before selecting a range.
+`setSingleRange()` is a convenience method in Rangy not present in browser selection objects. It removesthe need to call `sel.removeAllRanges()` before selecting a range.
 
 ## Working with a Rangy selection
 
@@ -65,7 +65,7 @@ Typical scenarios where the `refresh()` method is needed:
 
 Another point to note is that browsers differ in whether the selection keeps in sync with changes to its underlying range. The specification mandates that it should but only Mozilla does this. Prior to version 1.3, Rangy's selection mirrors the inconsistent browser behaviour; from 1.3, the range added to the selection is always cloned, meaning the range and selection do not stay in sync. This is contrary to the specification but achieves consistency without significant loss of functionality.
 
-Rangy selections do not provide all the functionality that native `Selection` objects have in some browsers (in particular, there is no implementation of the useful [extend()](https://developer.mozilla.org/en/DOM/Selection/extend) method, because it is simply impossible to replicate in IE <= 8). You can access the browser's selection object through the Rangy selection's `nativeSelection` property.
+Rangy selections do not provide all the functionality that native `Selection` objects have in some browsers (in particular, there is no implementation of the useful [extend()](https://developer.mozilla.org/en/DOM/Selection/extend) method, because it is simply impossible to replicate in any version of IE). You can access the browser's selection object through the Rangy selection's `nativeSelection` property.
 
 
 
