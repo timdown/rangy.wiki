@@ -39,7 +39,7 @@ Creates and returns a `ClassApplier` object. Elements created by this object are
   * `applyToEditableOnly`: Boolean value indicating whether to only apply the class to editable content (`contentEditable` true or `designMode` "on"). The default is `false`.
   * `tagNames`: a list of tag names corresponding to elements to which the class can be applied. This may either be an array (such as `["span", "b", "strong", "a"]`) or a comma-separated string (such as `"span, b, strong, a"`). If omitted, the default is `"span"`. You may alternatively specify `"*"` to indicate that the class may be applied to any element. However, block level elements (such as `<p>` and `<div>`) are ignored: when an element is partially selected, Rangy splits and copies the element, and if the element is block level, the layout will change.
   * `normalize`: Boolean value indicating whether the `ClassApplier` will merge adjacent text nodes and adjacent spans marked with its own unique class whenever it acts on a range or selection. The default is `true`.
-  * `onElementCreate`: function that is called whenever a new element is created. It is passed two parameters: a reference to the element being created and reference to the current class applier. However, any changes to attributes or properties made by this function may prevent it from being merged with other elements.
+  * `onElementCreate`: function that is called whenever a new element is created. Two parameters are passed to it: a reference to the element being created and a reference to the current class applier. Note that any changes to attributes or properties made by this function may prevent it from being merged with other elements.
 
 ## Notes on `elementProperties` and `elementAttributes`
 
