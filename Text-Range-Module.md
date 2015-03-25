@@ -12,7 +12,7 @@ Rangy's TextRange module provides various methods for navigating and manipulatin
 ## Visible text
 
  * Text inside a `<script>` or `<style>` element is not included
- * Text inside any elements hidden via CSS `display: none` or `visibility: hidden` is not included
+ * Text inside any element hidden via CSS `display: none` or `visibility: hidden` is not included
  * Collapsed white space (for example in HTML such as `<span>One   two</span>`) is considered as a single space character
  * White space implied by block elements and `<br>` elements is included
 
@@ -39,7 +39,7 @@ Optional object used in options objects in several methods below. It governs tre
  * `includeBlockContentTrailingSpace`: Boolean specifying whether to consider a trailing space within a block as a space.
  * `includeSpaceBeforeBr`: Boolean specifying whether to consider a inline space immediately preceding a `<br>` element as a space. Default is `true`.
  * `includePreLineTrailingSpace`: Boolean specifying whether to consider a trailing space immediately preceding a line break within an element whose `white-space` CSS property is set to `pre-line`. Default is `true`.
- * `ignoreCharacters`: String containing characters that should be ignored. This can be used t o ignore zero-width space characters, for example. Default is `""`.
+ * `ignoreCharacters`: String containing characters that should be ignored. This can be used to ignore zero-width space characters, for example. Default is `""`.
 
 ----
 
@@ -106,7 +106,7 @@ Returns the range as a pair of character indices relative to the start of the vi
 
 ### `findText(mixed searchTerm[, Object options])`
 
-Provides a means of searching text on a page, including using regular expressions. In conjunction with the [[Class Applier module|Class Applier Module]], this can be used to create a custom page search facility (as demonstrated on the [http://rangy.googlecode.com/svn/trunk/demos/textrange.html demo page]).
+Provides a means of searching text on a page, including using regular expressions. In conjunction with the [[Class Applier module|Class Applier Module]], this can be used to create a custom page search facility (as demonstrated on the [demo page](http://rangy.googlecode.com/svn/trunk/demos/textrange.html)).
 
 This method searches the visible text of the document for the text specified by `searchTerm`, which may be either a string or a regular expression object. The search starts from the start or end of the range (depending on search direction). The range moves to encompass the first match.
 
