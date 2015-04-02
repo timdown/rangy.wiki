@@ -11,6 +11,12 @@ This module also provides an implementation of `innerText` (see [this article by
 
 ## Visible text
 
+The algorithm used to determine visible text is based on Aryeh Gregor's aborted `innerText` specification from 2011. This is no longer available on its original URL so here is a copy from the Rangy repository:
+
+https://rawgit.com/timdown/rangy/master/fiddlings/spec/innerText.htm
+
+Summary:
+
  * Text inside a `<script>` or `<style>` element is not included
  * Text inside any element hidden via CSS `display: none` or `visibility: hidden` is not included
  * Collapsed white space (for example in HTML such as `<span>One   two</span>`) is considered as a single space character
