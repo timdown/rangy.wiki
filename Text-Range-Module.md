@@ -5,6 +5,8 @@
 
 Rangy's TextRange module provides various methods for navigating and manipulating the visible text (see below for a definition of this) on a page by character or word.
 
+This module also provides an implementation of `innerText` (see [this article by kangax](http://perfectionkills.com/the-poor-misunderstood-innerText/) for some background). It isn't strictly Rangy's area of concern but it comes virtually free from this module's functionality: an element's `innerText` can be considered the visible text of a range that encompasses the contents of the element, so that's what is provided.
+
 [Demo page](http://rangy.googlecode.com/svn/trunk/demos/textrange.html)
 
 ## Visible text
@@ -34,9 +36,9 @@ Optional object used in options objects in several methods below. It governs how
 
 Optional object used in options objects in several methods below. It governs treatment of space characters and may have any combination of the following properties:
 
- * `includeBlockContentTrailingSpace`: Boolean specifying whether to consider a trailing space within a block as a space.
- * `includeSpaceBeforeBr`: Boolean specifying whether to consider a inline space immediately preceding a `<br>` element as a space. Default is `true`.
- * `includePreLineTrailingSpace`: Boolean specifying whether to consider a trailing space immediately preceding a line break within an element whose `white-space` CSS property is set to `pre-line`. Default is `true`.
+ * `includeBlockContentTrailingSpace`: Boolean specifying whether to include a trailing space within a block.
+ * `includeSpaceBeforeBr`: Boolean specifying whether to include an inline space immediately preceding a `<br>` element. Default is `true`.
+ * `includePreLineTrailingSpace`: Boolean specifying whether to include a trailing space immediately preceding a line break within an element whose `white-space` CSS property is set to `pre-line`. Default is `true`.
  * `ignoreCharacters`: String containing characters that should be ignored. This can be used to ignore zero-width space characters, for example. Default is `""`.
 
 ----
