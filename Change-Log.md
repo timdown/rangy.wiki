@@ -1,5 +1,29 @@
 # Change log
 
+*22 March 2015*
+
+Rangy 1.3.0-beta.2 released. Second beta release. Changes since beta 1:
+
+  * Add handling for non-HTML namespace elements (such as `<svg>`) to class applier (issue #272)
+  * Prevent class applier applying a class to text within `<style>`, `<script>` and some other elements (issue #281)
+  * Change `rangy.config.alertOnFail` default value to `false` (issue #280)
+  * Fix for XHTML documents (PR #290)
+  * Prevent a sneaky scenario where "Discontiguous selection is not supported" warnings are generated in Chrome (issue #276)
+  * Change feature test elements to be inserted at the start of the body rather than the end in an attempt to fix issue #292
+  * Add `type` option to highlighter `serialize()` method (PR #291)
+  * Add `saveRanges()` and `restoreRanges()` methods to selection for issue #279
+
+----
+*12 February 2015*
+
+Rangy 1.3.0-beta.1 released. First beta release for version 1.3. Changes since the last alpha release:
+
+  * Class applier: now supports applying/unapplying classes to empty elements such as `<img>` (issue #83)
+  * Class applier: improved support for `elementAttributes` option (issue #206, issue #213)
+  * AMD modules now return a copy of the main Rangy object (pull request #270)
+  * Minor bugfixes
+
+----
 *22 January 2015*
 
 Rangy 1.3.0-alpha.20140921 released. Fixes various minor issues, mostly in the Class Applier module
