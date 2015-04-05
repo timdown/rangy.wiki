@@ -44,7 +44,7 @@ The example uses `rangy.restoreSelectionFromCookie()` and `rangy.saveSelectionCo
 
 This module adds the following methods to the `rangy` object:
 
-### `rangy.serializeSelection([Selection sel[, Boolean omitChecksum, [Element rootNode]])`
+#### `rangy.serializeSelection([Selection sel[, Boolean omitChecksum, [Element rootNode]])`
 
 Serializes the specified selection object (which may be a Rangy selection or native browser selection) relative to `rootNode` and returns a string. If no selection object is provided, the selection for the current window is used. If `rootNode` is not provided, serialization is relative to the document's root element.
 
@@ -52,13 +52,13 @@ For a large document, you may wish to set `omitChecksum` to `true` because calcu
 
 ----
 
-### `rangy.canDeserializeSelection(String serializedSelection[, Element rootNode[, Window win]])`
+#### `rangy.canDeserializeSelection(String serializedSelection[, Element rootNode[, Window win]])`
 
 Returns a Boolean indicating whether the specified serialized selection string can be deserialized successfully relative to `rootNode`. If no window object is provided, the current window is used. If `rootNode` is not provided, deserialization is relative to the document's root element.
 
 ----
 
-### `rangy.deserializeSelection(String serializedSelection[, Element rootNode[, Window win]])`
+#### `rangy.deserializeSelection(String serializedSelection[, Element rootNode[, Window win]])`
 
 Deserializes a serialized selection relative to `rootNode` and updates the current selection. If no window object is provided, the current window is used. If `rootNode` is not provided, deserialization is relative to the document's root element.
 
@@ -66,7 +66,7 @@ N.B. If the state of the DOM is different from when the selection was originally
 
 ----
 
-### `rangy.serializeRange(Range range[, Boolean omitChecksum, [Element rootNode]])`
+#### `rangy.serializeRange(Range range[, Boolean omitChecksum, [Element rootNode]])`
 
 Serializes the specified range object (which may be a Rangy range or native browser `Range`) relative to `rootNode` to a string and returns it. If `rootNode` is not provided, serialization is relative to the document's root element.
 
@@ -74,13 +74,13 @@ For a large document, you may wish to set `omitChecksum` to `true` because calcu
 
 ----
 
-### `rangy.canDeserializeRange(String serializedRange[, Element rootNode[, Document doc]])`
+#### `rangy.canDeserializeRange(String serializedRange[, Element rootNode[, Document doc]])`
 
 Returns a Boolean indicating whether the specified serialized Range string can be deserialized successfully relative to `rootNode`. If no document is provided, the current document is used. If `rootNode` is not provided, deserialization is relative to the document's root element.
 
 ----
 
-### `rangy.deserializeRange(String serializedRange[, Element rootNode[, Document doc]])`
+#### `rangy.deserializeRange(String serializedRange[, Element rootNode[, Document doc]])`
 
 Deserializes a serialized range relative to `rootNode` and returns the deserialized Range within the specified document. If no document is provided, the current document is used. If `rootNode` is not provided, deserialization is relative to the document's root element.
 
@@ -88,13 +88,13 @@ N.B. If the state of the DOM is different from when the Range was originally ser
 
 ----
 
-### `rangy.serializePosition(Node node, Number offset[, Element rootNode])`
+#### `rangy.serializePosition(Node node, Number offset[, Element rootNode])`
 
 Serializes the position represented by the specified offset within the specified node relative to `rootNode` to a string and returns it. If `rootNode` is not provided, serialization is relative to the document's root element.
 
 ----
 
-### `rangy.deserializePosition(String serializedPosition[, Element rootNode[, Document doc]])`
+#### `rangy.deserializePosition(String serializedPosition[, Element rootNode[, Document doc]])`
 
 Deserializes a serialized position relative to `rootNode` and returns the deserialized `DomPosition` (containing `node` and `offset` properties) within the specified document. If no document is provided, the current document is used. If `rootNode` is not provided, deserialization is relative to the document's root element.
 
@@ -102,7 +102,7 @@ N.B. If the state of the DOM is different from when the `DomPosition` was origin
 
 ----
 
-### `rangy.saveSelectionCookie([Window win, [Object props]])`
+#### `rangy.saveSelectionCookie([Window win, [Object props]])`
 
 Serializes the selection within the specified window to a string and stored it in a cookie. If no window object is provided, the current window is used.
 
@@ -115,7 +115,7 @@ The properties of the cookie that is stored may be customized by the optional `p
 
 ----
 
-### `rangy.restoreSelectionFromCookie([Window win])`
+#### `rangy.restoreSelectionFromCookie([Window win])`
 
 Deserializes a serialized selection saved in a cookie by `saveSelectionCookie` and updates the selection for the window specified. If `win` is not specified, the current window is used.
 
@@ -171,3 +171,11 @@ For example, for the following HTML document
 ```
 
 ... because the position is after 4 characters in the text node "three", which is at index 0 of `<i>`'s child nodes, which is itself at index 3 of `<body>`'s child nodes (preceded by "One ", `<b>` and " "), which is index 1 of `<html>`'s child nodes, and `<html>` is the root element of the document.
+
+### Utility methods
+
+This module adds a `crc32()` method to `rangy.util` which can be used as follows:
+
+```
+var checksum = rangy.util.crc32("Some string");
+```

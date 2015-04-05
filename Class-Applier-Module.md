@@ -25,10 +25,10 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
 ## API
 
-### `rangy.createClassApplier(String theClass[, Object options[, Array tagNames]])`
+#### `rangy.createClassApplier(String theClass[, Object options[, Array tagNames]])`
 
-#### `options` parameter new in v1.2
-#### `tagNames` parameter new in v1.1 (deprecated in favour of `tagNames` options from 1.2)
+##### `options` parameter new in v1.2
+##### `tagNames` parameter new in v1.1 (deprecated in favour of `tagNames` options from 1.2)
 
 Creates and returns a `ClassApplier` object. Elements created by this object are given the class `theClass`. Each property of the `options` parameter object is optional and uses the appropriate default value if not specified. The available properties are:
 
@@ -41,7 +41,7 @@ Creates and returns a `ClassApplier` object. Elements created by this object are
   * `normalize`: Boolean value indicating whether the `ClassApplier` will merge adjacent text nodes and adjacent spans marked with its own unique class whenever it acts on a range or selection. The default is `true`.
   * `onElementCreate`: function that is called whenever a new element is created. Two parameters are passed to it: a reference to the element being created and a reference to the current class applier. Note that any changes to attributes or properties made by this function may prevent it from being merged with other elements.
 
-## Notes on `elementProperties` and `elementAttributes`
+### Notes on `elementProperties` and `elementAttributes`
 
 - When using both `elementProperties` and `elementAttributes`, avoid setting the same property/attribute in both. Changing an attribute usually sets a property. Changing a property sometimes sets an attribute. Rangy does not check for this, so doing so will almost certainly lead to some kind of undesirable behaviour.
 - In Internet Explorer <= 7 and emulation modes in later versions, `getAttribute()` and `setAttribute()` do not behave properly: they get/set a property rather than an attribute. This means that, for example, trying to add an event handler attribute such as `onclick` or an attribute represented by an object property such as `style` in `elementAttributes` will work inconsistently between IE <= 7 and other browsers. Rangy makes no attempt to correct for this.
@@ -51,57 +51,57 @@ Creates and returns a `ClassApplier` object. Elements created by this object are
 
 ## ClassApplier API
 
-### `applyToSelection([Window win])`
+#### `applyToSelection([Window win])`
 
 Surrounds all text nodes within the selection for the specified window with `<span>` elements with this ClassApplier's class. If no window is provided, the current window's selection is used.
 
 ----
 
-### `undoToSelection([Window win])`
+#### `undoToSelection([Window win])`
 
 Removes this ClassApplier's class from all text within the selection for the specified window. If no window is provided, the current window's selection is used.
 
 ----
 
-### `isAppliedToSelection([Window win])`
+#### `isAppliedToSelection([Window win])`
 
 Returns a Boolean indicating whether all of the text contained within the selection for the specified window is contained within `<span>` elements with this ClassApplier's class. If no window is provided, the current window's selection is used.
 
 ----
 
-### `toggleSelection([Window win])`
+#### `toggleSelection([Window win])`
 
 Applies this ClassApplier's class to all of the text contained within the selection for the specified window unless all the text already has the class, in which case it is removed. If no window is provided, the current window's selection is used.
 
 ----
 
-### `applyToRange(Range range)`
+#### `applyToRange(Range range)`
 
 Surrounds all text nodes within the specified Rangy range with `<span>` elements with this ClassApplier's class.
 
 ----
 
-### `undoToRange(Range range)`
+#### `undoToRange(Range range)`
 
 Removes this ClassApplier's class from all text within the specified Rangy range.
 
 ----
 
-### `isAppliedToRange(Range range)`
+#### `isAppliedToRange(Range range)`
 
 Returns a Boolean indicating whether all of the text contained within the specified Rangy range is contained within `<span>` elements with this ClassApplier's class.
 
 ----
 
-### `toggleRange(Range range)`
+#### `toggleRange(Range range)`
 
 Applies this ClassApplier's class to all of the text contained within the specified Rangy range unless all the text already has the class, in which case it is removed.
 
 ----
 
-### `detach([Document doc])`
+#### `detach([Document doc])`
 
-#### Deprecated from v1.1
+##### Deprecated from v1.1
 
 Removes this ClassApplier's unique class from all elements within the specified document. If no document is provided, the current document is used.
 

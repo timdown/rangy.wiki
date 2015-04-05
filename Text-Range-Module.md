@@ -30,7 +30,7 @@ Factors that are not taken into consideration:
 
 ## API
 
-### `wordOptions`
+#### `wordOptions`
 
 Optional object used in options objects in several methods below. It governs how words are identified and may have any combination of the following properties:
 
@@ -38,7 +38,7 @@ Optional object used in options objects in several methods below. It governs how
  * `wordRegex`: regular expression object used to identify words. Default is `/[a-z0-9]+('[a-z0-9]+)*/gi`.
  * `tokenizer`: Function used to tokenize text when identifying word boundaries _(to be documented)_.
 
-### `characterOptions`
+#### `characterOptions`
 
 Optional object used in options objects in several methods below. It governs treatment of space characters and may have any combination of the following properties:
 
@@ -55,8 +55,8 @@ The TextRange module adds the following to all Rangy Range objects. The API is b
 
 ----
 
-### `moveStart(String unit, Number count[, Object options])`
-### `moveEnd(String unit, Number count[, Object options])`
+#### `moveStart(String unit, Number count[, Object options])`
+#### `moveEnd(String unit, Number count[, Object options])`
 
 Moves the start or end of the range by the number of units specified by `count`. `unit` must be one of "word" and "character".
 
@@ -67,7 +67,7 @@ Moves the start or end of the range by the number of units specified by `count`.
 
 ----
 
-### `move(String unit, Number count[, Object options])`
+#### `move(String unit, Number count[, Object options])`
 
 Collapses the range to a single point and moves it by the number of units specified by `count`. `unit` must be one of "word" and "character".
 
@@ -77,7 +77,7 @@ If `count` is negative, the range is collapsed to the start, otherwise it is col
 
 ----
 
-### `expand(String unit[, Object options])`
+#### `expand(String unit[, Object options])`
 
 Expands the range to completely encompass all units that it currently contains or partially contains. `unit` must be one of "word" and "character", although this method is only really useful for words. If "character" is specified, this method is identical to calling `moveEnd("character", 1)`.
 
@@ -91,26 +91,26 @@ Expands the range to completely encompass all units that it currently contains o
 
 ----
 
-### `text()`
+#### `text()`
 
 Returns the visible text contained in the range.
 
 ----
 
-### `selectCharacters(Node containerNode, Number startIndex, Number endIndex)`
+#### `selectCharacters(Node containerNode, Number startIndex, Number endIndex)`
 
 Moves the range to contain text within `containerNode` specified by character indices `startIndex` and `endIndex` within the visible text of 
 `containerNode`.
 
 ----
 
-### `toCharacterRange(Node containerNode)`
+#### `toCharacterRange(Node containerNode)`
 
 Returns the range as a pair of character indices relative to the start of the visible text of `containerNode`. The returned value is an object with properties `start` and `end`.
 
 ----
 
-### `findText(mixed searchTerm[, Object options])`
+#### `findText(mixed searchTerm[, Object options])`
 
 Provides a means of searching text on a page, including using regular expressions. In conjunction with the [[Class Applier module|Class Applier Module]], this can be used to create a custom page search facility (as demonstrated on the [demo page](http://rangy.googlecode.com/svn/trunk/demos/textrange.html)).
 
@@ -128,7 +128,7 @@ This method searches the visible text of the document for the text specified by 
 
 ----
 
-### `pasteHtml(String html)`
+#### `pasteHtml(String html)`
 
 Replaces the contents of the range with HTML specified by `html`.
 
@@ -138,7 +138,7 @@ Replaces the contents of the range with HTML specified by `html`.
 
 ----
 
-### `move(String unit, Number count[, Object options])`
+#### `move(String unit, Number count[, Object options])`
 
 Collapses the selection to a single point and moves it by the number of units specified by `count`. `unit` must be one of "word" and "character".
 
@@ -148,7 +148,7 @@ See Range `move()` documentation for details.
 
 ----
 
-### `expand(String unit[, Object options])`
+#### `expand(String unit[, Object options])`
 
 Expands the selection to completely encompass all units that it currently contains or partially contains. See Range `expand()` documentation for details.
 
@@ -156,19 +156,21 @@ If the selection was originally backward then the expanded selection will also b
 
 ----
 
-### `selectCharacters(Node containerNode, Number startIndex, Number endIndex[, Boolean backward])`
+#### `selectCharacters(Node containerNode, Number startIndex, Number endIndex[, String direction])`
 
-Selects a range of characters within the visible text of `containerNode` specified by `startIndex` and `endIndex`. The selection direction is governed by `backward` (although in IE, the selection will always be created forwards).
+Selects a range of characters within the visible text of `containerNode` specified by `startIndex` and `endIndex`. The selection direction is governed by `direction` (although in IE, the selection will always be created forwards).
+
+`direction` may be any of the strings "forward", "forwards", "backward" or "backwards" or a Boolean (in which case `true` corresponds to "backwards").
 
 ----
 
-### `saveCharacterRanges(Node containerNode)`
+#### `saveCharacterRanges(Node containerNode)`
 
 Returns an object specifying the selection as character indices within the visible text of `containerNode`. This object can later be used to restore the selection by passing it into `restoreCharacterRanges()`.
 
 ----
 
-### `restoreCharacterRanges(Node containerNode, Object characterRanges)`
+#### `restoreCharacterRanges(Node containerNode, Object characterRanges)`
 
 Restores a selection previously saved using `saveCharacterRanges()`.
 
@@ -180,6 +182,6 @@ These two methods provide a character index-based selection save and restore whi
 
 ----
 
-### `innerText(Element el)`
+#### `innerText(Element el)`
 
 Returns the visible text for the element `el`.

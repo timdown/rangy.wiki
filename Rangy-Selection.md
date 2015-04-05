@@ -24,7 +24,6 @@ In general, if you are used to Mozilla, WebKit and Opera's selection objects the
 
 You can see a live example of Rangy's selection objects in action [here](http://rangy.googlecode.com/svn/trunk/demos/core.html).
 
-
 ## Getting hold of the selection
 
 The way to obtain a selection object from Rangy is:
@@ -52,11 +51,11 @@ var sel = rangy.getSelection();
 sel.setSingleRange(range);
 ```
 
-`setSingleRange()` is a convenience method in Rangy not present in browser selection objects. It removesthe need to call `sel.removeAllRanges()` before selecting a range.
+`setSingleRange()` is a convenience method in Rangy not present in browser selection objects. It removes the need to call `sel.removeAllRanges()` before selecting a range.
 
 ## Working with a Rangy selection
 
-The most important thing to understand is that *a Rangy selection does not automatically keep in sync with the underlying browser selection*. Any method call on the Rangy selection will make all the necessary updates on the browser selection and the Rangy selection, but for any other change to the selection you need to tell the Rangy selection to update itself by using its `refresh()` method.
+The most important thing to understand is that **a Rangy selection does not automatically keep in sync with the underlying browser selection**. Any method call on the Rangy selection will make all the necessary updates on the browser selection and the Rangy selection, but for any other change to the selection you need to tell the Rangy selection to update itself by using its `refresh()` method.
 
 Typical scenarios where the `refresh()` method is needed:
 
@@ -66,8 +65,6 @@ Typical scenarios where the `refresh()` method is needed:
 Another point to note is that browsers differ in whether the selection keeps in sync with changes to its underlying range. The specification mandates that it should but only Mozilla does this. Prior to version 1.3, Rangy's selection mirrors the inconsistent browser behaviour; from 1.3, the range added to the selection is always cloned, meaning the range and selection do not stay in sync. This is contrary to the specification but achieves consistency without significant loss of functionality.
 
 Rangy selections do not provide all the functionality that native `Selection` objects have in some browsers (in particular, there is no implementation of the useful [extend()](https://developer.mozilla.org/en/DOM/Selection/extend) method, because it is simply impossible to replicate in any version of IE). You can access the browser's selection object through the Rangy selection's `nativeSelection` property.
-
-
 
 ## Control selections in Internet Explorer
 
@@ -92,25 +89,33 @@ All selection properties are read-only. However, Rangy does not enforce this so 
 
 ----
 
-### `nativeSelection`
+#### `nativeSelection`
+
+*Non-standard*
 
 Returns a reference to the underlying native browser `Selection` object.
 
 ----
 
-### `rangeCount`
+#### `rangeCount`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-rangeCount), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/rangeCount)
 
 Returns the number of Ranges in the selection. No major browser other than Firefox currently allows multiple selections, so this property will only return 0 or 1 in non-Firefox browsers.
 
 ----
 
-### `isCollapsed`
+#### `isCollapsed`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-isCollapsed), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/isCollapsed)
 
 Returns a Boolean value indicating whether the selection's start and end points are at the same position.
 
 ----
 
-### `anchorNode`, `anchorOffset`, `focusNode`, `focusOffset`
+#### `anchorNode`, `anchorOffset`, `focusNode`, `focusOffset`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-anchorNode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/anchorNode)
 
 The `anchorNode` and `anchorOffset` properties represent a position within the document called the selection's _anchor_ while the `focusNode` and `focusOffset` properties represent a position within the document called the selection's _focus_. The anchor is the point within the document at which the user started selecting the final Range within the selection while the focus is the point at which the user stopped selecting. Note that the anchor may be located later in the document than the focus (in which case the selection is "backwards").
 
@@ -118,11 +123,15 @@ The `anchorNode` and `anchorOffset` properties represent a position within the d
 
 ----
 
-### `addRange(Range range[, Boolean backwards])`
+#### `addRange(Range range[, String direction])`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-addRange-void-Range-range), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/addRange)
 
 Adds a range to the selection. This may be a Rangy range or a native browser `Range`; in the latter case, the range that is stored in the selection is a Rangy range that wraps the original range.
 
-This method has an optional `backwards` parameter that native browser `Selection` objects do not have. This parameter specifies whether the range is to be selected "backwards" (i.e. from end to start). Note that this parameter has no effect in Internet Explorer, which lacks the ability to programmatically set the direction of a selection.
+This method has an optional `direction` parameter that native browser `Selection` objects do not have. This parameter specifies whether the range is to be selected "backwards" (i.e. from end to start). Note that this parameter has no effect in Internet Explorer, which lacks the ability to programmatically set the direction of a selection.
+
+`direction` may be any of the strings "forward", "forwards", "backward" or "backwards" or a Boolean (in which case `true` corresponds to "backwards").
 
 In some browsers (particularly WebKit-based browsers), the range that is stored within the selection and returned by the `getRangeAt()` method may have different properties to the range supplied to `addRange()`. To deal with this, by default Rangy checks whether the range that ends up in the native browser selection object is different to the range supplied to `addRange()` and if so, updates its own range. However, you can disable this check and Rangy's selection will instead store the untouched original range. You can do this as follows:
 
@@ -138,7 +147,9 @@ In Internet Explorer, if the native browser selection is a control selection, th
 
 ----
 
-### `getRangeAt(Number index)`
+#### `getRangeAt(Number index)`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-getRangeAt-Range-unsigned-long-index), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/getRangeAt)
 
 Returns a range for the index provided. The ranges in the selection are indexed in order of when they were added to the selection.
 
@@ -151,19 +162,25 @@ Browsers are divided on the first point and Rangy does not try to compensate. On
 
 ----
 
-### `isBackwards()`
+#### `isBackwards()`
+
+*Non-standard*
 
 Returns a Boolean indicating whether the selection is backwards (i.e. the selection's focus is earlier in the document than the anchor).
 
 ----
 
-### `removeAllRanges()`
+#### `removeAllRanges()`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-removeAllRanges-void), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/removeAllRanges)
 
 Removes all ranges from the selection, thus clearing it.
 
 ----
 
-### `removeRange(Range range)`
+#### `removeRange(Range range)`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-removeRange-void-Range-range), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/removeRange)
 
 Removes the specified range from the selection. See the note above for `getRangeAt()`: since there is no guarantee that a range object you add to the selection will be stored unchanged within the selection, this method is unreliable and its use is not recommended.
 
@@ -171,7 +188,9 @@ In Internet Explorer, if the native browser selection is a control selection, th
 
 ----
 
-### `refresh([Boolean checkForChanges])`
+#### `refresh([Boolean checkForChanges])`
+
+*Non-standard*
 
 Synchronises the selection with the underlying native browser selection. Call this method after you've manipulated the native selection object or if the user has had the chance to change the selection.
 
@@ -179,12 +198,15 @@ If `checkForChanges` is specified and `true`, this method returns a Boolean indi
 
 ----
 
-### `collapse(Node node, Number offset)`
+#### `collapse(Node node, Number offset)`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-collapse-void-Node-node-unsigned-long-offset), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/collapse)
 
 Collapses the selection to a point specified by the node and offset.
 
-#### Example
+##### Example
 To collapse the selection to the start of the body:
+
 ```
 var sel = rangy.getSelection();
 sel.collapse(document.body, 0);
@@ -192,31 +214,41 @@ sel.collapse(document.body, 0);
 
 ----
 
-### `collapseToStart()`
+#### `collapseToStart()`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-collapseToStart-void), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/collapseToStart)
 
 Collapses the selection to the start of the first range in the selection.
 
 ----
 
-### `collapseToEnd()`
+#### `collapseToEnd()`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-collapseToEnd-void), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/collapseToEnd)
 
 Collapses the selection to the end of the last range in the selection.
 
 ----
 
-### `selectAllChildren(Node node)`
+#### `selectAllChildren(Node node)`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-selectAllChildren-void-Node-node), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/selectAllChildren)
 
 Clears the selection and selects the contents of the specified node.
 
 ----
 
-### `deleteFromDocument()`
+#### `deleteFromDocument()`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-deleteFromDocument-void), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/deleteFromDocument)
 
 Deletes the contents of the selection from the document.
 
 ----
 
-### `toString()`
+#### `toString()`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-DOMString-stringifier), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/toString)
 
 Returns the text within the selection.
 
@@ -224,23 +256,29 @@ Note that this method is not currently specified by the [W3C HTML Editing specif
 
 ----
 
-### `toHtml()`
+#### `toHtml()`
 
-#### From v1.2
+*Non-standard*
+
+##### From v1.2
 
 Returns a string containing an HTML representation of the selection.
 
 ----
 
-### `getAllRanges()`
+#### `getAllRanges()`
+
+*Non-standard*
 
 Returns an array containing all the ranges within the selection.
 
 ----
 
-### `getNativeTextRange()`
+#### `getNativeTextRange()`
 
-#### From v1.3
+*Non-standard*
+
+##### From v1.3
 
 Returns a native `TextRange` object representing the selection in browsers that support `TextRange` (which means Internet Explorer).
 
@@ -248,27 +286,35 @@ This is particularly designed for IE 11 which drops support for `document.select
 
 ----
 
-### `setSingleRange(Range range)`
+#### `setSingleRange(Range range)`
+
+*Non-standard*
 
 Replaces the current selection with the specified range.
 
 ----
 
-### `setRanges(Array ranges)`
+#### `setRanges(Array ranges)`
+
+*Non-standard*
 
 Replaces the current selection with the specified ranges. In Internet Explorer, if multiple Ranges are specified, this method will attempt to create a control selection. See the [Control selections in Internet Explorer section](#Control_selections_in_Internet_Explorer) for more information.
 
 ----
 
-### `containsNode(Node node, Boolean partial)`
+#### `containsNode(Node node, Boolean partial)`
+
+[Selection API](http://www.w3.org/TR/selection-api/#widl-Selection-containsNode-boolean-Node-node-boolean-allowPartialContainment), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Selection/containsNode)
 
 Returns a Boolean indicating whether the selection contains (or partially contains, if `partial` is `true`) the specified node.
 
 ----
 
-### `getBookmark([Node containerNode])`
+#### `getBookmark([Node containerNode])`
 
-#### From v1.3
+*Non-standard*
+
+##### From v1.3
 
 Returns an object containing bookmarks generated by calling `getBookmark()` on each selected range using character offsets relative to the text content of `containerNode`. If `containerNode` is not specified, the current document's `<body>` element is used.
 
@@ -276,25 +322,31 @@ This method used with `moveToBookmark()` is useful for saving and restoring a ra
 
 ----
 
-### `moveToBookmark(Object bookmark)`
+#### `moveToBookmark(Object bookmark)`
 
-#### From v1.3
+*Non-standard*
+
+##### From v1.3
 
 Restores the selection to a previously saved bookmark returned by `getBookmark()`.
 
 ----
 
-### `saveRanges()`
+#### `saveRanges()`
 
-#### From v1.3
+*Non-standard*
+
+##### From v1.3
 
 Returns an object containing an array containing copies of the selection's ranges and a direction. This can be passed into `restoreRanges()` later to restore a previously saved selection state.
 
 ----
 
-### `restoreRanges(saved)`
+#### `restoreRanges(saved)`
 
-#### From v1.3
+*Non-standard*
+
+##### From v1.3
 
 Restores the selection to a previous state represented by `saved`. `saved` should previously have been returned by a call to `saveRanges()`.
 
@@ -306,13 +358,17 @@ Note that this may not work if there have been changes to the DOM since calling 
 
 ----
 
-### `detach()`
+#### `detach()`
+
+*Non-standard*
 
 Detaches the selection from its associated `Window` object and renders it unusable. You should call this method when you no longer need the selection.
 
 ----
 
-### `inspect()`
+#### `inspect()`
+
+*Non-standard*
 
 Returns a readable string representation of the selection. For example,
 

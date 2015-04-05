@@ -51,7 +51,7 @@ rangy.removeMarkers(savedSel);
 
 ## API
 
-### `rangy.saveSelection([Window win])`
+#### `rangy.saveSelection([Window win])`
 
 Saves the current selection for the specified window by adding hidden marker elements into the DOM at the beginning and end of the selection (or a single marker element if the selection is an insertion point or caret). If no window is specified, the current window is used.
 
@@ -63,7 +63,7 @@ From version 1.1.2, if this method is called in Internet Explorer for an iframe 
 
 ----
 
-### `rangy.restoreSelection(Object savedSelection[, Boolean preserveDirection])`
+#### `rangy.restoreSelection(Object savedSelection[, Boolean preserveDirection])`
 
 Restores the selection from an object previously returned by `rangy.saveSelection()`. It removes any hidden marker elements created by that method.
 
@@ -73,6 +73,44 @@ When the selection being restored contains only a single range, this method call
 
 ----
 
-### `rangy.removeMarkers(Object savedSelection)`
+#### `rangy.saveRange(Range range)`
+
+##### From v1.3
+
+Saves the current range by adding hidden marker elements into the DOM at the beginning and end of the selection (or a single marker element if the selection is an insertion point or caret).
+
+Returns an object representing the saved range that may later be passed to `rangy.restoreRange()`.
+
+----
+
+#### `rangy.restoreRange(Object savedRange[, Boolean normalize])`
+
+##### From v1.3
+
+Restores a range from an object previously returned by `rangy.saveRange()`. It removes any hidden marker elements created by that method.
+
+`normalize` is optional and controls whether `normalizeBoundaries()` is called on the restored range. The default is `true`.
+
+----
+
+#### `rangy.saveRanges(Array ranges)`
+
+##### From v1.3
+
+Saves the current range by adding hidden marker elements into the DOM at the beginning and end of the selection (or a single marker element if the selection is an insertion point or caret).
+
+Returns an object representing the saved range that may later be passed to `rangy.restoreRange()`.
+
+----
+
+#### `rangy.restoreRanges(Array savedRanges)`
+
+##### From v1.3
+
+Restores an array of ranges from an object previously returned by `rangy.saveRanges()`. It removes any hidden marker elements created by that method.
+
+----
+
+#### `rangy.removeMarkers(Object savedSelection)`
 
 Removes the hidden marker elements associated with a saved selection object previously returned by `rangy.saveSelection()`. This saved selection can then no longer be restored.

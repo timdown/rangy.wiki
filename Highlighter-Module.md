@@ -22,7 +22,7 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
 This module adds the following methods to the `rangy` object:
 
-### `rangy.createHighlighter([Document doc, [string type])`
+#### `rangy.createHighlighter([Document doc, [string type])`
 
 Creates and returns a `Highlighter` object for the DOM `Document` object. If none is supplied, the current document is used.
 
@@ -38,13 +38,13 @@ The default is "textContent".
 
 ## Highlighter API
 
-### `addClassApplier(ClassApplier applier)`
+#### `addClassApplier(ClassApplier applier)`
 
 Adds a [[class applier|Class Applier Module]] that this highlighter can use to display highlights.
 
 ----
 
-### `highlightSelection(string className[, Object options])`
+#### `highlightSelection(string className[, Object options])`
 
 Highlights the current selection (or `options.selection`, if supplied), applying the class `className`. Any existing highlights that overlap the selection are merged into the new highlight, even if they are not using the same class.
 
@@ -58,30 +58,30 @@ Each property of the (optional) `options` parameter object is optional and uses 
  
 ----
 
-### `unhighlightSelection([Selection selection])`
+#### `unhighlightSelection([Selection selection])`
 
 Removes all highlights that overlap the current selection (or `selection`, if supplied).
 
 ----
 
-### `removeAllHighlights()`
+#### `removeAllHighlights()`
 
 Removes all highlights.
 
 ----
 
-### `serialize([Selection selection])`
+#### `serialize([Selection selection])`
 
 Serializes all highlights into a single string. This string may be passed into the `deserialize()` method on a different page visit.
 
 ----
 
-### `deserialize(string serialized)`
+#### `deserialize(string serialized)`
 
 Recreates highlights that were previously serialized using the `serialize()` method.
 
 ----
 
-### `getHighlightForElement(Element el)`
+#### `getHighlightForElement(Element el)`
 
 Retrieves the `Highlight` object that contains the contents of element `el`.

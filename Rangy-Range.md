@@ -367,7 +367,7 @@ Returns a string containing an HTML representation of the range.
 
 #### `compareNode(Node node)`
 
-*Non-standard, Mozilla ([Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/range/compareNode))*
+*Non-standard, Mozilla ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/compareNode))*
 
 Returns a constant representing whether the node is before, after, inside, or surrounding the range. These constants are exposed as properties of every range object and are:
 
