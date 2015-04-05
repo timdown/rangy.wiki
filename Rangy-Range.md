@@ -76,7 +76,7 @@ All range properties are read-only. However, Rangy does not enforce this so it i
 
 #### `startContainer`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-startParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-startcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/startContainer)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-startParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-startcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/startContainer)
 
 Returns the node within which the range starts.
 
@@ -84,7 +84,7 @@ Returns the node within which the range starts.
 
 #### `startOffset`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-startOffset), [DOM 4](http://www.w3.org/TR/dom/#dom-range-startoffset), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/startOffset)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-startOffset), [DOM 4](http://www.w3.org/TR/dom/#dom-range-startoffset), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/startOffset)
 
 Returns number representing the offset of the start of the range within its `startContainer`. In the case of character-based nodes (text nodes, CDATA nodes and comment nodes), this is the number of characters before the start of the range. For other nodes, it's the number of child nodes of `startContainer` preceding the start of the range.
 
@@ -92,7 +92,7 @@ Returns number representing the offset of the start of the range within its `sta
 
 #### `endContainer`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-endParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-endcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/endContainer)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-endParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-endcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/endContainer)
 
 Returns the node within which the range ends.
 
@@ -100,7 +100,7 @@ Returns the node within which the range ends.
 
 #### `endOffset`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-endOffset), [DOM 4](http://www.w3.org/TR/dom/#dom-range-endoffset), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/endOffset)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-endOffset), [DOM 4](http://www.w3.org/TR/dom/#dom-range-endoffset), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/endOffset)
 
 Returns number representing the offset of the end of the range within its `endContainer`. In the case of character-based nodes (text nodes, CDATA nodes and comment nodes), this is the number of characters before the end of the range. For other nodes, it's the number of child nodes of `endContainer` preceding the end of the range.
 
@@ -108,7 +108,7 @@ Returns number representing the offset of the end of the range within its `endCo
 
 #### `commonAncestorContainer`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-commonParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-commonancestorcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/commonAncestorContainer)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-commonParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-commonancestorcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/commonAncestorContainer)
 
 Returns the deepest node within the document that contains the whole range.
 
@@ -118,7 +118,7 @@ Returns the deepest node within the document that contains the whole range.
 
 Returns a Boolean indicating whether the range is collapsed (i.e. the start boundary is identical to the end boundary).
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-collapsed), [DOM 4](http://www.w3.org/TR/dom/#dom-range-collapsed), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/collapsed)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-collapsed), [DOM 4](http://www.w3.org/TR/dom/#dom-range-collapsed), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/collapsed)
 
 ## Methods
 
@@ -126,7 +126,7 @@ Returns a Boolean indicating whether the range is collapsed (i.e. the start boun
 
 #### `setStart(Node node, Number offset)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStart), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstart), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStart)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStart), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstart), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStart)
 
 Sets the start boundary of the range.
 
@@ -134,7 +134,7 @@ Sets the start boundary of the range.
 
 #### `setStartBefore(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStartBefore), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstartbefore), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStartBefore)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStartBefore), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstartbefore), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStartBefore)
 
 Sets the start boundary of the range to be immediately before the specified node.
 
@@ -142,7 +142,7 @@ Sets the start boundary of the range to be immediately before the specified node
 
 #### `setStartAfter(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStartAfter), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstartafter), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStartAfter)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStartAfter), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstartafter), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStartAfter)
 
 Sets the start boundary of the range to be immediately after the specified node.
 
@@ -150,7 +150,7 @@ Sets the start boundary of the range to be immediately after the specified node.
 
 #### `setEnd(Node node, Number offset)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEnd), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setend), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEnd)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEnd), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setend), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEnd)
 
 Sets the end boundary of the range.
 
@@ -158,7 +158,7 @@ Sets the end boundary of the range.
 
 #### `setEndBefore(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEndBefore), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setendbefore), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEndBefore)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEndBefore), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setendbefore), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEndBefore)
 
 Sets the end boundary of the range to be immediately before the specified node.
 
@@ -166,7 +166,7 @@ Sets the end boundary of the range to be immediately before the specified node.
 
 #### `setEndAfter(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEndAfter), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setendafter), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEndAfter)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEndAfter), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setendafter), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEndAfter)
 
 Sets the end boundary of the range to be immediately after the specified node.
 
@@ -198,7 +198,7 @@ Sets the range to start at offset `startOffset` within node `startNode` and end 
 
 #### `selectNode(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-selectNode), [DOM 4](http://www.w3.org/TR/dom/#dom-range-selectnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/selectNode)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-selectNode), [DOM 4](http://www.w3.org/TR/dom/#dom-range-selectnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/selectNode)
 
 Moves the range boundary points to encompass the specified node. `startContainer` and `endContainer` are set to the node's `parentNode`; defining `i` to be the index of `node` within its parent, `startOffset` is set to `i` and `endOffset` is set to `i + 1`.
 
@@ -222,7 +222,7 @@ range.selectNode(b);
 
 #### `selectNodeContents(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-selectNodeContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-selectnodecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/selectNodeContents)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-selectNodeContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-selectnodecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/selectNodeContents)
 
 Moves the range to encompass the contents of the specified node.
 
@@ -260,7 +260,7 @@ range.selectNodeContents(b.firstChild);
 
 #### `collapse(Boolean toStart)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-collapse), [DOM 4](http://www.w3.org/TR/dom/#dom-range-collapse), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/collapse)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-collapse), [DOM 4](http://www.w3.org/TR/dom/#dom-range-collapse), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/collapse)
 
 Collapses the range to either its the start or end boundary, depending on `toStart`.
 
@@ -268,7 +268,7 @@ Collapses the range to either its the start or end boundary, depending on `toSta
 
 #### `compareBoundaryPoints(Number comparisonType, Range range)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-compareBoundaryPoints), [DOM 4](http://www.w3.org/TR/dom/#dom-range-compareboundarypoints), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/compareBoundaryPoints)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-compareBoundaryPoints), [DOM 4](http://www.w3.org/TR/dom/#dom-range-compareboundarypoints), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/compareBoundaryPoints)
 
 Compares a boundary of the current range with a boundary of the specified range and returns -1, 0 or 1 if the current range's boundary is respectively before, equal to or after `range`'s boundary. The boundaries that are compared are determined by `comparisonType` and should be one of the following constants (provided both as properties of every range and also as properties of the `Range` constructor):
 
@@ -281,7 +281,7 @@ Compares a boundary of the current range with a boundary of the specified range 
 
 #### `insertNode(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-insertNode), [DOM 4](http://www.w3.org/TR/dom/#dom-range-insertnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/insertNode)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-insertNode), [DOM 4](http://www.w3.org/TR/dom/#dom-range-insertnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/insertNode)
 
 Inserts the specified node at the start of the range and moves the start boundary of the range to be immediately before the inserted node.
 
@@ -289,7 +289,7 @@ Inserts the specified node at the start of the range and moves the start boundar
 
 #### `cloneContents()`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-cloneContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-clonecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/cloneContents)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-cloneContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-clonecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/cloneContents)
 
 Returns a `DocumentFragment` containing a copy of the content contained within the range.
 
@@ -297,7 +297,7 @@ Returns a `DocumentFragment` containing a copy of the content contained within t
 
 #### `extractContents()`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-extractContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-extractcontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/extractContents)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-extractContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-extractcontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/extractContents)
 
 Moves the content contained within the range into a `DocumentFragment` and returns the fragment.
 
@@ -305,7 +305,7 @@ Moves the content contained within the range into a `DocumentFragment` and retur
 
 #### `deleteContents()`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-deleteContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-deletecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/deleteContents)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-deleteContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-deletecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/deleteContents)
 
 Deletes the content contained within the range from the document.
 
@@ -321,7 +321,7 @@ Returns a Boolean indicating whether or not it is possible to surround the conte
 
 #### `surroundContents(Node node)`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-surroundContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-surroundcontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/surroundContents)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-surroundContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-surroundcontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/surroundContents)
 
 Moves the content contained within the range into the specified node, which is inserted into the document at the position where the range had been.
 
@@ -331,7 +331,7 @@ Note that this method will throw an error if the range _partially selects_ a non
 
 #### `cloneRange()`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-cloneRange), [DOM 4](http://www.w3.org/TR/dom/#dom-range-clonerange), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/cloneRange)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-cloneRange), [DOM 4](http://www.w3.org/TR/dom/#dom-range-clonerange), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/cloneRange)
 
 Returns a new range with identical boundary points to the current range.
 
@@ -349,7 +349,7 @@ Returns a Boolean that is `true` if the range start and end boundaries are valid
 
 #### `toString()`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-toString), [DOM 4](http://www.w3.org/TR/dom/#dom-range-stringifier), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/toString)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-toString), [DOM 4](http://www.w3.org/TR/dom/#dom-range-stringifier), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/toString)
 
 Returns the text contained within the range.
 
@@ -380,7 +380,7 @@ Returns a constant representing whether the node is before, after, inside, or su
 
 #### `comparePoint(Node node, Number offset)`
 
-*[DOM 4](http://www.w3.org/TR/dom/#dom-range-comparepoint), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/comparePoint)*
+[DOM 4](http://www.w3.org/TR/dom/#dom-range-comparepoint), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/comparePoint)
 
 Returns -1, 0, or 1 depending on whether the point represented by the node and offset is before, equal to or after the range.
 
@@ -406,7 +406,7 @@ Returns a Boolean indicating whether the current range intersects the specified 
 
 #### `intersectsNode(Node node[, touchingIsIntersecting])`
 
-*[DOM 4](http://www.w3.org/TR/dom/#dom-range-intersectsnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/intersectsNode)*
+[DOM 4](http://www.w3.org/TR/dom/#dom-range-intersectsnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/intersectsNode)
 
 Returns a Boolean indicating whether the current range intersects the specified node. `touchingIsIntersecting` is a non-standard extension and controls whether a node that borders the current range is counted as intersecting with it. The default in Rangy is `false`, as per the DOM4 specification. Despite this method's adoption in DOM4, browsers still disagree on this point: WebKit says yes (this deviating from the spec), Mozilla says no.
 
@@ -434,7 +434,7 @@ Providing `range` overlaps or touches the current range, returns the smallest po
 
 #### `isPointInRange(Node node, Number offset)`
 
-*[DOM 4](http://www.w3.org/TR/dom/#dom-range-ispointinrange), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/isPointInRange)*
+[DOM 4](http://www.w3.org/TR/dom/#dom-range-ispointinrange), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/isPointInRange)
 
 
 Returns a Boolean indicating whether the position represented by the specified node and offset is contained within the current range. The boundary positions of the range are considered to be within the range for the purposes of this method.
@@ -443,7 +443,7 @@ Returns a Boolean indicating whether the position represented by the specified n
 
 #### `createContextualFragment(String html)`
 
-*[DOM Parsing and Serialization](https://dvcs.w3.org/hg/innerhtml/raw-file/tip/index.html#extensions-to-the-range-interface), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/createContextualFragment)*
+[DOM Parsing and Serialization](https://dvcs.w3.org/hg/innerhtml/raw-file/tip/index.html#extensions-to-the-range-interface), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/createContextualFragment)
 
 
 Returns a `DocumentFragment` containing the content represented by `html`.
@@ -580,7 +580,7 @@ Returns the `Document` element containing the range.
 
 #### `detach()`
 
-*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-detach), [DOM 4](http://www.w3.org/TR/dom/#dom-range-detach), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/detach)*
+[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-detach), [DOM 4](http://www.w3.org/TR/dom/#dom-range-detach), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/detach)
 
 From version 1.3, in line with the DOM4 specification, this method does nothing.
 
