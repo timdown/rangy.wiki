@@ -52,6 +52,8 @@ There are two related methods for creating a range:
 
 #### `rangy.createNativeRange([Document doc])`
 
+*Non-standard*
+
 In IE 6-8, this method creates and returns a `TextRange` object for the specified document. In other browsers, it creates and returns a native browser `Range` object for the document specified.
 
 The `doc` parameter is optional and defaults to the current document. From version 1.3, a Window object or iframe element may be used instead.
@@ -60,7 +62,9 @@ The `doc` parameter is optional and defaults to the current document. From versi
 
 #### `rangy.createRangyRange([Document doc])`
 
-This will create a pure JavaScript Range object that does not wrap a native browser Range. This has all the same properties and methods as a range created with `rangy.createRange()` and can be used in exactly the same way. The advantage of this kind of range is that it's guaranteed to behave the same in all browsers, but at the cost of inferior performance.
+*Non-standard*
+
+This method creates a pure JavaScript Range object that does not wrap a native browser Range. This has all the same properties and methods as a range created with `rangy.createRange()` and can be used in exactly the same way. The advantage of this kind of range is that it's guaranteed to behave the same in all browsers, but at the cost of inferior performance.
 
 The `doc` parameter is optional and defaults to the current document. From version 1.3, a Window object or iframe element may be used instead.
 
@@ -72,11 +76,15 @@ All range properties are read-only. However, Rangy does not enforce this so it i
 
 #### `startContainer`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-startParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-startcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/startContainer)*
+
 Returns the node within which the range starts.
 
 ----
 
 #### `startOffset`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-startOffset), [DOM 4](http://www.w3.org/TR/dom/#dom-range-startoffset), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/startOffset)*
 
 Returns number representing the offset of the start of the range within its `startContainer`. In the case of character-based nodes (text nodes, CDATA nodes and comment nodes), this is the number of characters before the start of the range. For other nodes, it's the number of child nodes of `startContainer` preceding the start of the range.
 
@@ -84,17 +92,23 @@ Returns number representing the offset of the start of the range within its `sta
 
 #### `endContainer`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-endParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-endcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/endContainer)*
+
 Returns the node within which the range ends.
 
 ----
 
 #### `endOffset`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-endOffset), [DOM 4](http://www.w3.org/TR/dom/#dom-range-endoffset), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/endOffset)*
+
 Returns number representing the offset of the end of the range within its `endContainer`. In the case of character-based nodes (text nodes, CDATA nodes and comment nodes), this is the number of characters before the end of the range. For other nodes, it's the number of child nodes of `endContainer` preceding the end of the range.
 
 ----
 
 #### `commonAncestorContainer`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-commonParent), [DOM 4](http://www.w3.org/TR/dom/#dom-range-commonancestorcontainer), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/commonAncestorContainer)*
 
 Returns the deepest node within the document that contains the whole range.
 
@@ -104,11 +118,15 @@ Returns the deepest node within the document that contains the whole range.
 
 Returns a Boolean indicating whether the range is collapsed (i.e. the start boundary is identical to the end boundary).
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-attr-collapsed), [DOM 4](http://www.w3.org/TR/dom/#dom-range-collapsed), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/collapsed)*
+
 ## Methods
 
 ----
 
 #### `setStart(Node node, Number offset)`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStart), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstart), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStart)*
 
 Sets the start boundary of the range.
 
@@ -116,11 +134,15 @@ Sets the start boundary of the range.
 
 #### `setStartBefore(Node node)`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStartBefore), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstartbefore), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStartBefore)*
+
 Sets the start boundary of the range to be immediately before the specified node.
 
 ----
 
 #### `setStartAfter(Node node)`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setStartAfter), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setstartafter), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setStartAfter)*
 
 Sets the start boundary of the range to be immediately after the specified node.
 
@@ -128,11 +150,15 @@ Sets the start boundary of the range to be immediately after the specified node.
 
 #### `setEnd(Node node, Number offset)`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEnd), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setend), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEnd)*
+
 Sets the end boundary of the range.
 
 ----
 
 #### `setEndBefore(Node node)`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEndBefore), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setendbefore), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEndBefore)*
 
 Sets the end boundary of the range to be immediately before the specified node.
 
@@ -140,11 +166,15 @@ Sets the end boundary of the range to be immediately before the specified node.
 
 #### `setEndAfter(Node node)`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-setEndAfter), [DOM 4](http://www.w3.org/TR/dom/#dom-range-setendafter), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/setEndAfter)*
+
 Sets the end boundary of the range to be immediately after the specified node.
 
 ----
 
 #### `setStartAndEnd(Node startNode, Number startOffset[, Node endNode][, Number endOffset])`
+
+*Non-standard*
 
 ##### From v1.3
 
@@ -168,6 +198,8 @@ Sets the range to start at offset `startOffset` within node `startNode` and end 
 
 #### `selectNode(Node node)`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-selectNode), [DOM 4](http://www.w3.org/TR/dom/#dom-range-selectnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/selectNode)*
+
 Moves the range boundary points to encompass the specified node. `startContainer` and `endContainer` are set to the node's `parentNode`; defining `i` to be the index of `node` within its parent, `startOffset` is set to `i` and `endOffset` is set to `i + 1`.
 
 For example, in the HTML below:
@@ -189,6 +221,8 @@ range.selectNode(b);
 ----
 
 #### `selectNodeContents(Node node)`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-selectNodeContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-selectnodecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/selectNodeContents)*
 
 Moves the range to encompass the contents of the specified node.
 
@@ -226,11 +260,15 @@ range.selectNodeContents(b.firstChild);
 
 #### `collapse(Boolean toStart)`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-collapse), [DOM 4](http://www.w3.org/TR/dom/#dom-range-collapse), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/collapse)*
+
 Collapses the range to either its the start or end boundary, depending on `toStart`.
 
 ----
 
-### `compareBoundaryPoints(Number comparisonType, Range range)`
+#### `compareBoundaryPoints(Number comparisonType, Range range)`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-compareBoundaryPoints), [DOM 4](http://www.w3.org/TR/dom/#dom-range-compareboundarypoints), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/compareBoundaryPoints)*
 
 Compares a boundary of the current range with a boundary of the specified range and returns -1, 0 or 1 if the current range's boundary is respectively before, equal to or after `range`'s boundary. The boundaries that are compared are determined by `comparisonType` and should be one of the following constants (provided both as properties of every range and also as properties of the `Range` constructor):
 
@@ -241,7 +279,9 @@ Compares a boundary of the current range with a boundary of the specified range 
 
 ----
 
-### `insertNode(Node node)`
+#### `insertNode(Node node)`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-insertNode), [DOM 4](http://www.w3.org/TR/dom/#dom-range-insertnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/insertNode)*
 
 Inserts the specified node at the start of the range and moves the start boundary of the range to be immediately before the inserted node.
 
@@ -249,11 +289,15 @@ Inserts the specified node at the start of the range and moves the start boundar
 
 #### `cloneContents()`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-cloneContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-clonecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/cloneContents)*
+
 Returns a `DocumentFragment` containing a copy of the content contained within the range.
 
 ----
 
 #### `extractContents()`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-extractContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-extractcontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/extractContents)*
 
 Moves the content contained within the range into a `DocumentFragment` and returns the fragment.
 
@@ -261,17 +305,23 @@ Moves the content contained within the range into a `DocumentFragment` and retur
 
 #### `deleteContents()`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-deleteContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-deletecontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/deleteContents)*
+
 Deletes the content contained within the range from the document.
 
 ----
 
 #### `canSurroundContents()`
 
+*Non-standard*
+
 Returns a Boolean indicating whether or not it is possible to surround the contents of the range inside a DOM node.
 
 ----
 
 #### `surroundContents(Node node)`
+
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-surroundContents), [DOM 4](http://www.w3.org/TR/dom/#dom-range-surroundcontents), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/surroundContents)*
 
 Moves the content contained within the range into the specified node, which is inserted into the document at the position where the range had been.
 
@@ -281,11 +331,15 @@ Note that this method will throw an error if the range _partially selects_ a non
 
 #### `cloneRange()`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-cloneRange), [DOM 4](http://www.w3.org/TR/dom/#dom-range-clonerange), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/cloneRange)*
+
 Returns a new range with identical boundary points to the current range.
 
 ----
 
 #### `isValid()`
+
+*Non-standard*
 
 ##### From v1.2
 
@@ -295,11 +349,15 @@ Returns a Boolean that is `true` if the range start and end boundaries are valid
 
 #### `toString()`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-toString), [DOM 4](http://www.w3.org/TR/dom/#dom-range-stringifier), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/toString)*
+
 Returns the text contained within the range.
 
 ----
 
 #### `toHtml()`
+
+*Non-standard*
 
 ##### From v1.2
 
@@ -308,6 +366,8 @@ Returns a string containing an HTML representation of the range.
 ----
 
 #### `compareNode(Node node)`
+
+*Non-standard, Mozilla ([Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/range/compareNode))*
 
 Returns a constant representing whether the node is before, after, inside, or surrounding the range. These constants are exposed as properties of every range object and are:
 
@@ -320,11 +380,15 @@ Returns a constant representing whether the node is before, after, inside, or su
 
 #### `comparePoint(Node node, Number offset)`
 
+*[DOM 4](http://www.w3.org/TR/dom/#dom-range-comparepoint), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/comparePoint)*
+
 Returns -1, 0, or 1 depending on whether the point represented by the node and offset is before, equal to or after the range.
 
 ----
 
 #### `intersectsOrTouchesRange(Range range)`
+
+*Non-standard*
 
 #### From v1.3
 
@@ -334,17 +398,23 @@ Returns a Boolean indicating whether the current range intersects or touches (i.
 
 #### `intersectsRange(Range range)`
 
+*Non-standard*
+
 Returns a Boolean indicating whether the current range intersects the specified range. Sharing a boundary start-to-end or end-to-start does not count as intersection.
 
 ----
 
 #### `intersectsNode(Node node[, touchingIsIntersecting])`
 
+*[DOM 4](http://www.w3.org/TR/dom/#dom-range-intersectsnode), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/intersectsNode)*
+
 Returns a Boolean indicating whether the current range intersects the specified node. `touchingIsIntersecting` is a non-standard extension and controls whether a node that borders the current range is counted as intersecting with it. The default in Rangy is `false`, as per the DOM4 specification. Despite this method's adoption in DOM4, browsers still disagree on this point: WebKit says yes (this deviating from the spec), Mozilla says no.
 
 ----
 
 #### `intersection(Range range)`
+
+*Non-standard*
 
 ##### From v1.1
 
@@ -354,6 +424,8 @@ Returns a Range representing the portion of the document that is contained withi
 
 #### `union(Range range)`
 
+*Non-standard*
+
 ##### From v1.2
 
 Providing `range` overlaps or touches the current range, returns the smallest possible Range containing the whole of both ranges, or `null` otherwise.
@@ -362,11 +434,17 @@ Providing `range` overlaps or touches the current range, returns the smallest po
 
 #### `isPointInRange(Node node, Number offset)`
 
+*[DOM 4](http://www.w3.org/TR/dom/#dom-range-ispointinrange), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/isPointInRange)*
+
+
 Returns a Boolean indicating whether the position represented by the specified node and offset is contained within the current range. The boundary positions of the range are considered to be within the range for the purposes of this method.
 
 ----
 
-### `createContextualFragment(String html)`
+#### `createContextualFragment(String html)`
+
+*[DOM Parsing and Serialization](https://dvcs.w3.org/hg/innerhtml/raw-file/tip/index.html#extensions-to-the-range-interface), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/createContextualFragment)*
+
 
 Returns a `DocumentFragment` containing the content represented by `html`.
 
@@ -374,11 +452,15 @@ Returns a `DocumentFragment` containing the content represented by `html`.
 
 #### `containsNode(Node node, Boolean partial)`
 
+*Non-standard*
+
 Returns a Boolean indicating whether the range contains (or partially contains, if `partial` is `true`) the specified node.
 
 ----
 
 #### `containsNodeContents(Node node)`
+
+*Non-standard*
 
 Returns a Boolean indicating whether the range contains the specified node's contents.
 
@@ -386,13 +468,17 @@ Returns a Boolean indicating whether the range contains the specified node's con
 
 #### `containsNodeText(Node node)`
 
+*Non-standard*
+
 ##### From v1.2
 
 Returns a Boolean indicating whether the range contains all of the text (within text nodes) contained within `node`. This is to provide an intuitive means of checking whether a range "contains" a node if you consider the range as just in terms of the text it contains without having to worry about niggly details about range boundaries.
 
 ----
 
-### `containsRange(Range range)`
+#### `containsRange(Range range)`
+
+*Non-standard*
 
 #### From v1.2
 
@@ -402,11 +488,15 @@ Returns a Boolean indicating whether the current range completely contains `rang
 
 #### `splitBoundaries()`
 
+*Non-standard*
+
 Separates the contents of the range into discrete nodes which can subsequently be modified without affecting content outside the range. In practice, this means that a character-based node such as a text node that is partially selected by the range is split at the boundary point of the range.
 
 ----
 
 #### `normalizeBoundaries()`
+
+*Non-standard*
 
 Reverses the effects of a call to `splitBoundaries()` by gluing text nodes at each end of the range back together with any surrounding text nodes.
 
@@ -414,11 +504,15 @@ Reverses the effects of a call to `splitBoundaries()` by gluing text nodes at ea
 
 #### `collapseToPoint(Node node, Number offset)`
 
+*Non-standard*
+
 Collapses the range to a single point represented by the node and offset.
 
 ----
 
 #### `collapseBefore(Node node)`
+
+*Non-standard*
 
 Collapses the range to a single point immediately before the specified node.
 
@@ -426,11 +520,15 @@ Collapses the range to a single point immediately before the specified node.
 
 #### `collapseAfter(Node node)`
 
+*Non-standard*
+
 Collapses the range to a single point immediately after the specified node.
 
 ----
 
 #### `getNodes([Array nodeTypes[, Function filter]])`
+
+*Non-standard*
 
 Returns an array containing all the nodes partially or wholly contained within the range that are of the types specified and satisfy the specified filter. For a collapsed range, this method always returns an empty array. If `nodeTypes` is falsy then nodes of all node types present within the range are returned; if no filter is supplied, all nodes of the specified types are returned.
 
@@ -450,6 +548,8 @@ var textNodes = range.getNodes([3], function(node) {
 
 #### `getBookmark([Node containerNode])`
 
+*Non-standard*
+
 ##### From v1.3
 
 Returns an object with properties `start` and `end` representing the start and end of the range as character offsets relative to the text content of `containerNode`. If `containerNode` is not specified, the current document's `<body>` element is used. The returned object also has a `containerNode` property.
@@ -460,6 +560,8 @@ This method used with `moveToBookmark()` is useful for saving and restoring a ra
 
 #### `moveToBookmark(Object bookmark)`
 
+*Non-standard*
+
 ##### From v1.3
 
 Moves a range to a bookmark object such as a previously saved bookmark returned by `getBookmark()`. You can create your own bookmark object with properties `containerNode`, `start` and `end` as described above.
@@ -467,6 +569,8 @@ Moves a range to a bookmark object such as a previously saved bookmark returned 
 ----
 
 #### `getDocument()`
+
+*Non-standard*
 
 ##### From v1.2
 
@@ -476,11 +580,15 @@ Returns the `Document` element containing the range.
 
 #### `detach()`
 
+*[DOM 2](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level2-Range-method-detach), [DOM 4](http://www.w3.org/TR/dom/#dom-range-detach), [MDN](https://developer.mozilla.org/en-US/docs/Web/API/range/detach)*
+
 From version 1.3, in line with the DOM4 specification, this method does nothing.
 
 ----
 
 #### `inspect()`
+
+*Non-standard*
 
 Returns a readable string representation of the range. For example,
 
@@ -496,6 +604,8 @@ alert(range.inspect());
 
 #### `equals(Range range)`
 
+*Non-standard*
+
 ##### From v1.1
 
 Returns a Boolean indicating whether the current range's boundaries are identical to those of the specified range (which may be a Rangy Range or a native DOM Range).
@@ -503,6 +613,8 @@ Returns a Boolean indicating whether the current range's boundaries are identica
 ----
 
 #### `refresh()`
+
+*Non-standard*
 
 ##### From v1.1
 
@@ -514,7 +626,7 @@ Synchronizes the range with the underlying native range. Behaviour may vary betw
 
 #### `select()`
 
-Non-standard
+*Non-standard*
 
 ##### From v1.3
 
