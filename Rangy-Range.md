@@ -12,7 +12,7 @@
 
 ## Introduction
 
-Rangy contains a full JavaScript implementation of the methods and properties of [DOM Level 2 Range](http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html), forming the basis of the support for Internet Explorer 6-8, which does not implement Range objects. In other browsers, Rangy provides a wrapper for native Range objects, in general delegating functionality to the faster built-in browser implementation. However, there have been and still are several bugs in browser implementations of Range, which Rangy detects and fixes by providing its own methods in place of the broken ones. For example, a Range in Firefox 2 throws an exception if you attempt to set its start boundary to be positioned after its current end boundary using the `setStart()` method. Rangy detects this and provides its own working implementation of `setStart()`.
+Rangy contains a full JavaScript implementation of the methods and properties of [DOM4 Range](http://www.w3.org/TR/dom/#introduction-to-dom-ranges), forming the basis of the support for Internet Explorer 6-8 browsers, which have no Range implementation. In other browsers, Rangy provides a wrapper for native Range objects, in general delegating functionality to the faster built-in browser implementation. However, there are some bugs in browser implementations of Range, which Rangy detects and fixes by providing its own methods in place of the broken ones.
 
 Rangy also provides a number of extra methods on it Range objects, including all of Mozilla's non-standard methods and number of its own extra methods.
 
@@ -20,20 +20,20 @@ You can see a live example of Rangy's range objects in action [here](http://rang
 
 ## Working with a Rangy Range
 
-While Rangy's Range objects implement every property and method of DOM Level 2 Ranges, there are some key differences with the specification (and therefore native browser implementations). These come as a consequence of Rangy's goal of providing the same functionality in all supported browsers.
+While Rangy's Range objects implement every property and method of DOM4 Range, there are some key differences with the specification (and therefore native browser implementations). These come as a consequence of Rangy's goal of providing the same functionality in all supported browsers.
 
-1. *Range objects do not update when the DOM is changed (except when it is a Range method doing the changing).*
-2. None of the properties of a Range object throw an exception when assigned to.
-3. Properties of a detached Range object throw no exceptions when accessed.
+1. *Range objects do not update when the DOM is changed (except when it is a range method doing the changing).*
+2. None of the properties of a range throw an exception when assigned to.
+3. Properties of a detached range throw no exceptions when accessed.
 
 None of these should pose a serious problem or affect normal usage, provided you follow some guidelines:
 
-1. Create a new Range whenever there is possibility that some user action or other code has changed the document
-2. Do not try to assign to Range properties (`startContainer`, `endContainer`, `startOffset`, `endOffset`, `commonAncestorContainer` and `collapsed`). There will be no error message and things will probably subsequently go wrong.
+1. Create a new range whenever there is possibility that some user action or other code has changed the document
+2. Do not try to assign to range properties (`startContainer`, `endContainer`, `startOffset`, `endOffset`, `commonAncestorContainer` and `collapsed`). There will be no error message and things will probably subsequently go wrong.
 
-## Creating a Range
+## Creating a range
 
-The usual way of creating a Range in Rangy is to use the `rangy` object's `createRange()` method. Note that in IE < 9 (and in IE 9 when `rangy.config.preferTextRange` is set to `true`), using this method will break the browser's built-in undo stack.
+The usual way of creating a range in Rangy is to use the `rangy` object's `createRange()` method. Note that in IE < 9 (and in IE 9 when `rangy.config.preferTextRange` is set to `true`), using this method will break the browser's built-in undo stack.
 
 ```
 var range = rangy.createRange();
@@ -43,8 +43,7 @@ You can also create a range within a document in another window, frame or iframe
 
 ```
 var iframe = document.getElementById("foo");
-var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-var range = rangy.createRange(iframeDoc);
+var range = rangy.createRange(iframe);
 ```
 
 There are two related methods for creating a range:
@@ -55,7 +54,7 @@ There are two related methods for creating a range:
 
 In IE 6-8, this method creates and returns a `TextRange` object for the specified document. In other browsers, it creates and returns a native browser `Range` object for the document specified.
 
-The `doc` parameter is optional and defaults to the current document.
+The `doc` parameter is optional and defaults to the current document. A Window object or iframe element may also be used.
 
 ----
 
@@ -63,7 +62,7 @@ The `doc` parameter is optional and defaults to the current document.
 
 This will create a pure JavaScript Range object that does not wrap a native browser Range. This has all the same properties and methods as a range created with `rangy.createRange()` and can be used in exactly the same way. The advantage of this kind of range is that it's guaranteed to behave the same in all browsers, but at the cost of inferior performance.
 
-The `doc` parameter is optional and defaults to the current document.
+The `doc` parameter is optional and defaults to the current document. A Window object or iframe element may also be used.
 
 ## Properties
 
@@ -290,7 +289,7 @@ Returns a new range with identical boundary points to the current range.
 
 #### From v1.2
 
-Returns a Boolean that is `true` if the range start and end boundaries are valid, i.e. the boundary container nodes still exist in the document and the boundary offsets are valid for the boundary nodes.
+Returns a Boolean that is `true` if the range start and end boundaries are valid, i.e. the boundary container nodes are in the same node tree and the boundary offsets are valid for the boundary nodes.
 
 ----
 
@@ -347,9 +346,9 @@ Returns a Boolean indicating whether the current range intersects the specified 
 
 ----
 
-### `intersectsNode(Node node)`
+### `intersectsNode(Node node[, touchingIsIntersecting])`
 
-Returns a Boolean indicating whether the current range intersects the specified node. The WebKit version of this method disagrees with the (currently removed) Mozilla version about whether a node that borders the current range is counted as intersecting with it: WebKit says yes, Mozilla says no. Rangy goes with the WebKit version, principally because it is the version that exists in at least some current browsers.
+Returns a Boolean indicating whether the current range intersects the specified node. `touchingIsIntersecting` is a non-standard extension and controls whether a node that borders the current range is counted as intersecting with it. The default in Rangy is `false`, as per the DOM4 specification. Despite this method's adoption in DOM4, browsers still disagree on this point: WebKit says yes (this deviating from the spec), Mozilla says no.
 
 ----
 
