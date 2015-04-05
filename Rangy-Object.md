@@ -50,7 +50,7 @@ Boolean indicating whether Rangy has been initialized yet (which it does automat
 
 ### `rangy.modules`
 
-Array containing Rangy modules.
+Object containing Rangy modules.
 
 ----
 
@@ -109,10 +109,10 @@ The listener function is passed a single parameter, which is a reference to the 
 
 Provides implementations of `document.createRange()` and `window.getSelection()` in browsers that don't have them (primarily Internet Explorer 6-8). It creates a `window.getSelection()` method that returns a Rangy selection and creates a `document.createRange()` method that creates a Rangy range. In browsers that have these methods already, nothing happens. Therefore in theory you could call `rangy.createMissingNativeApi()` and existing Range/Selection manipulation code will magically start working in IE 6-8.
 
-However, this is not the preferred way of using Rangy:
+However, this is not the preferred way of using Rangy for the following reasons:
 
-  * Involves modifying host objects (`window` and `document`), which is generally a bad idea;
-  * IE gets Rangy Range and Selection objects, which [[behave slightly differently to native objects|How Rangy Differs From Native Apis]], while other browsers keep their variously bug-ridden native Range and Selection objects, meaning that things will not necessarily work uniformly. However, in many cases it may well be good enough.
+  * Involves modifying host objects (`window` and `document`), which is [generally a bad idea](http://perfectionkills.com/whats-wrong-with-extending-the-dom/);
+  * IE gets Rangy Range and Selection objects, which [[behave slightly differently from native objects|How Rangy Differs From Native Apis]], while other browsers keep their variously bug-ridden native Range and Selection objects, meaning that things will not necessarily work uniformly. However, in many cases it may well be good enough.
 
 ----
 
@@ -124,13 +124,13 @@ Alias for `rangy.shim()`.
 
 ### `rangy.createNativeRange([Document doc])`
 
-Creates and returns a native browser Range or TextRange for the specified document. If no document is provided, the current document is used.
+Creates and returns a native browser Range or TextRange for the specified document. If no document is provided, the current document is used. From version 1.3, a Window object or iframe element may be used instead.
 
 ----
 
 ### `rangy.createRange([Document doc])`
 
-Creates and returns a [[Rangy Range|Rangy Range]] object for the specified document. If no document is provided, the current document is used.
+Creates and returns a [[Rangy Range|Rangy Range]] object for the specified document. If no document is provided, the current document is used. From version 1.3, a Window object or iframe element may be used instead.
 
 This is the main method for creating Ranges.
 
@@ -138,7 +138,7 @@ This is the main method for creating Ranges.
 
 ### `rangy.createRangyRange([Document doc])`
 
-Creates and returns a pure JavaScript Rangy Range object for the specified document. If no document is provided, the current document is used.
+Creates and returns a pure JavaScript Rangy Range object for the specified document. If no document is provided, the current document is used. From version 1.3, a Window object or iframe element may be used instead.
 
 Use this in preference to `rangy.createRange()` if you want to be certain of identical behaviour between browsers. The range returned by `rangy.createRange()` wraps a native browser Range or TextRange and uses methods of the native object wherever possible for speed; the range `rangy.createRangyRange()` returns uses no native browser Range or TextRange object, giving the reassurance of a single code path at the expense of some performance.
 
@@ -146,13 +146,13 @@ Use this in preference to `rangy.createRange()` if you want to be certain of ide
 
 ### `rangy.getNativeSelection([Window win])`
 
-Returns the native browser selection object for the specified window. If no window is provided, the current window is used.
+Returns the native browser selection object for the specified window. If no window is provided, the current window is used. From version 1.3, a Document object or iframe element may be used instead.
 
 ----
 
 ### `rangy.getSelection([Window win])`
 
-Creates and returns a Rangy selection object for the specified window object. If no window is provided, the current window is used.
+Creates and returns a Rangy selection object for the specified window object. If no window is provided, the current window is used. From version 1.3, a Document object or iframe element may be used instead.
 
 This method also has the effect of refreshing the Rangy selection for the specified window.
 
@@ -165,6 +165,8 @@ This method also has the effect of refreshing the Rangy selection for the specif
 Convenience method for creating a Selection object for the specified `<iframe>` element.
 
 This method also has the effect of refreshing the Rangy selection for the specified `<iframe>` element.
+
+This method is deprecated from version 1.3. Use `rangy.getSelection(iframeEl)` instead.
 
 ----
 
@@ -190,4 +192,4 @@ window.onload = function() {
 
 Checks whether the range(s) extracted from the selection for the specified window are actually located within that window's document. This is to work around a quirk in Internet Explorer, which returns a collapsed range within the main document when attempting to retrieve the selection from an iframe which had a collapsed selection prior to losing the focus.
 
-If no window is provided, the current window is used.
+If no window is provided, the current window is used. From version 1.3, a Document object or iframe element may be used instead.
