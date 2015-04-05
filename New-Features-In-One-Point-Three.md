@@ -3,8 +3,6 @@
 
 # New features in Rangy 1.3
 
-## Rangy 1.3 is still in development. It is  incomplete and the API may change.
-
 ### New TextRange module
 
 [Demo page](http://rangy.googlecode.com/svn/trunk/demos/textrange.html)
@@ -45,26 +43,3 @@ The file name in the latest Rangy build is now rangy-classapplier.js rather than
   * Module loading improved: module script include order no longer matters, so long as rangy-core.js comes first. Modules now initialize automatically if Rangy has initialized. Also, the console now provides more helpful warning messages when modules fail to load.
   * New config option to allow control over whether Rangy automatically initializes when the page loads
   * Build script now works on non-Windows platforms
-
-### Issues fixed
-
-  * issue 75
-  * issue 80
-  * issue 92
-  * issue 99
-  * issue 101
-  * issue 104
-  * issue 107
-  * issue 108
-  * issue 111
-  * issue 174
-  * issue 176
-  * issue 177
-  * issue 184
-  * issue 186
-  * issue 188
-  * issue 189
-  * issue 190
-  * issue 199
-  * issue 202
-  
