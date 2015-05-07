@@ -45,7 +45,7 @@ Creates and returns a `ClassApplier` object. Elements created by this object are
 
 - When using both `elementProperties` and `elementAttributes`, avoid setting the same property/attribute in both. Changing an attribute usually sets a property. Changing a property sometimes sets an attribute. Rangy does not check for this, so doing so will almost certainly lead to some kind of undesirable behaviour.
 - In Internet Explorer <= 7 and emulation modes in later versions, `getAttribute()` and `setAttribute()` do not behave properly: they get/set a property rather than an attribute. This means that, for example, trying to add an event handler attribute such as `onclick` or an attribute represented by an object property such as `style` in `elementAttributes` will work inconsistently between IE <= 7 and other browsers. Rangy makes no attempt to correct for this.
-- There is a special case in `elementProperties` for `style`: all properties of the `style` property in `elementProperties` are copied to the element.
+- There is a special case in `elementProperties` for `style`: all properties of the `style` property in `elementProperties` are copied to the element's `style` property.
 - `className` is also a special case in `elementProperties`: you can use it to add extra classes to elements created by Rangy. Don't include the main class for the applier.
 - Don't try to set `class` or `className` in `elementAttributes`. They will be ignored.
 
