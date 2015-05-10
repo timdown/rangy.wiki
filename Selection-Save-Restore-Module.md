@@ -93,13 +93,15 @@ Restores a range from an object previously returned by `rangy.saveRange()`. It r
 
 ----
 
-#### `rangy.saveRanges(Array ranges)`
+#### `rangy.saveRanges(Array ranges[, String direction])`
 
 ##### From v1.3
 
 Saves the current range by adding hidden marker elements into the DOM at the beginning and end of the selection (or a single marker element if the selection is an insertion point or caret).
 
-Returns an object representing the saved range that may later be passed to `rangy.restoreRange()`.
+`direction` indicates a direction to be stored with each saved range and may be any of the strings "forward", "forwards", "backward" or "backwards" or a Boolean (in which case true corresponds to "backwards").
+
+Returns an array of object representing the saved ranges that may later be passed to `rangy.restoreRanges()`.
 
 ----
 
