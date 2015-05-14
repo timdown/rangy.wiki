@@ -60,7 +60,7 @@ The TextRange module adds the following to all Rangy Range objects. The API is b
 
 Moves the start or end of the range by the number of units specified by `count`. `unit` must be one of "word" and "character".
 
-`options` is an optional object that governs how the range boundary move handles particular cases. It may have any combination of the following properties:
+`options` is an optional object parameter that governs how the range boundary move handles particular cases. It may have any combination of the following properties:
 
  * `wordOptions`: See above.
  * `characterOptions`: See above.
@@ -81,7 +81,7 @@ If `count` is negative, the range is collapsed to the start, otherwise it is col
 
 Expands the range to completely encompass all units that it currently contains or partially contains. `unit` must be one of "word" and "character", although this particular method is only really useful for words. If "character" is specified, this method is identical to calling `moveEnd("character", 1)`. If "word" is specified, the range is expanded to encompass all partially-selected word or non-word units, as defined by the `wordRegex` option.
 
-`options` is an optional object that governs how the range boundary move handles particular cases. It may have any combination of the following properties:
+`options` is an optional object parameter that governs how the range boundary move handles particular cases. It may have any combination of the following properties:
 
  * `wordOptions`: See above.
  * `characterOptions`: See above.
@@ -116,7 +116,7 @@ Provides a means of searching text on a page, including using regular expression
 
 This method searches the visible text of the document for the text specified by `searchTerm`, which may be either a string or a regular expression object. The search starts from the start or end of the range (depending on search direction). The range moves to encompass the first match.
 
-`options` is an optional object that allows flexible searching. Any combination of the following properties may be supplied:
+`options` is an optional object parameter that allows flexible searching. Any combination of the following properties may be supplied:
 
  * `caseSensitive`: Default is `false`
  * `withinRange`: Specifies the scope of the search. If supplied, only the text within this range is searched. Default is `null`.
