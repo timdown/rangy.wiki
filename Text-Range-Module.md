@@ -32,7 +32,7 @@ Factors that are not taken into consideration:
 
 #### `wordOptions`
 
-Optional object used in options objects in several methods below. It governs how words are identified and may have any combination of the following properties:
+Optional object used in options in several methods below. It governs how words are identified and may have any combination of the following properties:
 
  * `includeTrailingSpace`: Boolean specifying whether to include trailing space after a word within the word. Default is `false`.
  * `wordRegex`: regular expression object used to identify words. Default is `/[a-z0-9]+('[a-z0-9]+)*/gi`.
@@ -40,7 +40,7 @@ Optional object used in options objects in several methods below. It governs how
 
 #### `characterOptions`
 
-Optional object used in options objects in several methods below. It governs treatment of space characters and may have any combination of the following properties:
+Optional object used in options in several methods below. It governs treatment of space characters and may have any combination of the following properties:
 
  * `includeBlockContentTrailingSpace`: Boolean specifying whether to include a trailing space within a block.
  * `includeSpaceBeforeBr`: Boolean specifying whether to include an inline space immediately preceding a `<br>` element. Default is `true`.
