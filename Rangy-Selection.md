@@ -338,7 +338,7 @@ Restores the selection to a previously saved bookmark returned by `getBookmark()
 
 ##### From v1.3
 
-Returns an object containing an array containing copies of the selection's ranges and a direction. This can be passed into `restoreRanges()` later to restore a previously saved selection state.
+Returns an object containing an array containing copies of the selection's ranges and a direction (except in Internet Explorer <= 8). This can be passed into `restoreRanges()` later to restore a previously saved selection state.
 
 ----
 
@@ -348,7 +348,7 @@ Returns an object containing an array containing copies of the selection's range
 
 ##### From v1.3
 
-Restores the selection to a previous state represented by `saved`. `saved` should previously have been returned by a call to `saveRanges()`.
+Restores the selection to a previous state represented by `saved`. `saved` should previously have been returned by a call to `saveRanges()`. Note that it is impossible in all versions of Internet Explorer to set the direction of the selection programmatically so the selection is always restored forwards in those browsers.
 
 Note that this may not work if there have been changes to the DOM since calling `saveRanges()`. For such cases, Rangy provides other options:
 
