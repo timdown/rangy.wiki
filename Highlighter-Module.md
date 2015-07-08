@@ -3,8 +3,6 @@
 
 # Highlighter module
 
-## This module will be released in Rangy 1.3. It is  incomplete and the API may change.
-
 Provides an API for adding, removing, serializing and deserializing highlights for static HTML based on the user selection.
 
 Keeping track of highlight positions is done using a character offset-based technique.
@@ -19,6 +17,12 @@ You can see a live example of this module in action [here](http://rangy.googleco
   * [[Class applier|Class Applier Module]]
 
 ## API
+
+### Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
+----
 
 This module adds the following methods to the `rangy` object:
 
