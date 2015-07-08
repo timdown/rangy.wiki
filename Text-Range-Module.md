@@ -30,6 +30,12 @@ Factors that are not taken into consideration:
 
 ## API
 
+### Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
+----
+
 #### `wordOptions`
 
 Optional object used in options in several methods below. It governs how words are identified and may have any combination of the following properties:
@@ -182,6 +188,6 @@ These two methods provide a character index-based selection save and restore whi
 
 ----
 
-#### `innerText(Element el)`
+#### `rangy.innerText(Element el)`
 
 Returns the visible text for the element `el`.
