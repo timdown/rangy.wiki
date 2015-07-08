@@ -24,6 +24,10 @@ In general, if you are used to Mozilla, WebKit and Opera's selection objects the
 
 You can see a live example of Rangy's selection objects in action [here](http://rangy.googlecode.com/svn/trunk/demos/core.html).
 
+## Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
 ## Getting hold of the selection
 
 The way to obtain a selection object from Rangy is:
