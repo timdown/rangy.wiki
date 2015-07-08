@@ -4,6 +4,12 @@ Rangy uses some DOM helper functions internally, and provides these functions to
 
 ----
 
+### Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
+----
+
 #### `rangy.dom.DomPosition(Node node, Number offset)`
 
 Constructor function that creates an object representing a position within a document in terms of a DOM node and an offset within that node. For character nodes such as text, comment and CDATA nodes, this is a character offset within their text content. For all other nodes, the offset is the index of a child node within that node.
