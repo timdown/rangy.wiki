@@ -25,12 +25,18 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
 ## API
 
+### Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
+----
+
 #### `rangy.createClassApplier(String theClass[, Object options[, Array tagNames]])`
 
 ##### `options` parameter new in v1.2
-##### `tagNames` parameter new in v1.1 (deprecated in favour of `tagNames` options from 1.2)
+##### `tagNames` deprecated in favour of `tagNames` options from 1.2
 
-Creates and returns a `ClassApplier` object. Elements created by this object are given the class `theClass`. Each property of the `options` parameter object is optional and uses the appropriate default value if not specified. The available properties are:
+Creates and returns a `ClassApplier` object. Elements created by this object are given the class `theClass`. Each property of the optional `options` parameter object is optional and uses the appropriate default value if not specified. The available properties are:
 
   * `elementTagName`: The tag name of the element to use for surrounding text. This may be any inline element that may contain text. The default is "span".
   * `elementProperties`: An object containing properties that are copied to each element created to surround text.
