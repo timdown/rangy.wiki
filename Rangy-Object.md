@@ -5,6 +5,10 @@
 
 Some Rangy modules add extra methods to the main `rangy` object. These methods are documented in the documentation for each module. The following are the properties and methods of the core `rangy` object.
 
+### Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
 ## Properties
 
 ----
