@@ -51,6 +51,12 @@ rangy.removeMarkers(savedSel);
 
 ## API
 
+### Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
+----
+
 #### `rangy.saveSelection([Window win])`
 
 Saves the current selection for the specified window by adding hidden marker elements into the DOM at the beginning and end of the selection (or a single marker element if the selection is an insertion point or caret). If no window is specified, the current window is used.
