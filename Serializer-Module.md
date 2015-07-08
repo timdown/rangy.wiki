@@ -42,6 +42,12 @@ The example uses `rangy.restoreSelectionFromCookie()` and `rangy.saveSelectionCo
 
 ## API
 
+### Note about documentation formatting
+
+Square brackets around one or more function or method parameters indicate that the parameter(s) is/are optional.
+
+----
+
 This module adds the following methods to the `rangy` object:
 
 #### `rangy.serializeSelection([Selection sel[, Boolean omitChecksum, [Element rootNode]])`
