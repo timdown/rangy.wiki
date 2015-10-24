@@ -15,7 +15,7 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
     window.onload = function() {
         rangy.init();
-        applier = rangy.createClassApplier("someClass");
+        applier = rangy.createCssClassApplier("someClass");
     });
 </script>
 
