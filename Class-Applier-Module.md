@@ -31,7 +31,7 @@ Square brackets around one or more function or method parameters indicate that t
 
 ----
 
-#### `rangy.createClassApplier(String theClass[, Object options[, Array tagNames]])`
+#### `rangy.createCssClassApplier(String theClass[, Object options[, Array tagNames]])`
 
 ##### `options` parameter new in v1.2
 ##### `tagNames` deprecated in favour of `tagNames` options from 1.2
