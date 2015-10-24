@@ -15,7 +15,7 @@ You can see a live example of this module in action [here](http://rangy.googleco
 
     window.onload = function() {
         rangy.init();
-        applier = rangy.createCssClassApplier("someClass");
+        applier = rangy.createClassApplier("someClass");
     });
 </script>
 
@@ -31,7 +31,7 @@ Square brackets around one or more function or method parameters indicate that t
 
 ----
 
-#### `rangy.createCssClassApplier(String theClass[, Object options[, Array tagNames]])`
+#### `rangy.createClassApplier(String theClass[, Object options[, Array tagNames]])`
 
 ##### `options` parameter new in v1.2
 ##### `tagNames` deprecated in favour of `tagNames` options from 1.2
