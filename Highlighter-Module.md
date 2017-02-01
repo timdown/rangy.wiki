@@ -48,7 +48,7 @@ Adds a [[class applier|Class Applier Module]] that this highlighter can use to d
 
 ----
 
-#### `highlightSelection(string className[, Object options])`
+#### `highlightSelection(string className, [Object options])`
 
 Highlights the current selection (or `options.selection`, if supplied), applying the class `className`. Any existing highlights that overlap the selection are merged into the new highlight, even if they are not using the same class.
 
