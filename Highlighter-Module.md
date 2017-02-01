@@ -26,7 +26,7 @@ Square brackets around one or more function or method parameters indicate that t
 
 This module adds the following methods to the `rangy` object:
 
-#### `rangy.createHighlighter([Document doc, [string type])`
+#### `rangy.createHighlighter([Document doc], [string type])`
 
 Creates and returns a `Highlighter` object for the DOM `Document` object. If none is supplied, the current document is used.
 
