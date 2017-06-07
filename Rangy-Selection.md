@@ -290,11 +290,11 @@ This is particularly designed for IE 11 which drops support for `document.select
 
 ----
 
-#### `setSingleRange(Range range)`
+#### `setSingleRange(Range range[, String direction])`
 
 *Non-standard*
 
-Replaces the current selection with the specified range.
+Replaces the current selection with the specified range. Please see `addRange()` above for the meaning of `direction`.
 
 ----
 
