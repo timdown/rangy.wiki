@@ -5,7 +5,7 @@
 
 This module adds, removes and toggles classes on all text nodes and optionally empty elements within a Range or Selection.
 
-You can see a live example of this module in action [here](http://rangy.googlecode.com/svn/trunk/demos/cssclassapplier.html).
+You can see a live example of this module in action [here](http://lezuse.github.io/rangy/demos/classapplier.html).
 
 ## Example
 
