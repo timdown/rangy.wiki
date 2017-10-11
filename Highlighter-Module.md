@@ -9,7 +9,7 @@ Keeping track of highlight positions is done using a character offset-based tech
 
 Highlighting is done using the [[class applier module|Class Applier Module]] module.
 
-You can see a live example of this module in action [here](http://rangy.googlecode.com/svn/trunk/demos/highlighter.html).
+You can see a live example of this module in action [here](http://lezuse.github.io/rangy/demos/highlighter.html).
 
 ## Dependencies
 
