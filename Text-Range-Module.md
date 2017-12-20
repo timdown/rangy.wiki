@@ -7,7 +7,7 @@ Rangy's TextRange module provides various methods for navigating and manipulatin
 
 This module also provides an implementation of `innerText` (see [this article by kangax](http://perfectionkills.com/the-poor-misunderstood-innerText/) for some background). It isn't strictly Rangy's area of concern but it comes virtually free from this module's functionality: an element's `innerText` can be considered the visible text of a range that encompasses the contents of the element, so that's what is provided.
 
-[Demo page](http://rangy.googlecode.com/svn/trunk/demos/textrange.html)
+[Demo page](http://lezuse.github.io/rangy/demos/textrange.html)
 
 ## Visible text
 
