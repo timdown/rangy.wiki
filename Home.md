@@ -3,7 +3,7 @@
 
 ## Core
 
-The following are the core Rangy objects (try a live demo [here](https://rangy.googlecode.com/svn/trunk/demos/core.html)):
+The following are the core Rangy objects (try a live demo [here](https://lezuse.github.io/rangy/demos/core.html)):
 
   * [[The main Rangy object|Rangy Object]], which acts as a namespace for Rangy functionality;
   * [[Range|Rangy Range]], representing a portion of an HTML document and based on the DOM Level 2 Range interface;
