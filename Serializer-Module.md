@@ -149,7 +149,7 @@ A serialized range has the structure
 
 
 ```
-start:end{checksum}
+start,end{checksum}
 ```
 
 ... where `start` and `end` are serialized positions representing the start and end of the range and checksum is an optional checksum representing the state of the DOM at the time of serialization.
