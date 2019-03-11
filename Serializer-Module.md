@@ -12,7 +12,7 @@ The serialization technique is to serialize the start and end boundaries of each
 
 Because the technique is so fragile, a serialized range optionally includes a checksum calculated based on the DOM subtree within the root element for serialization. When deserializeRange() is called, it compares this checksum with a checksum of the root node specified for deserialization and throws an error if they do not match.
 
-You can see a live example of this module in action [here](http://rangy.googlecode.com/svn/trunk/demos/serializer.html).
+You can see a live example of this module in action [here](http://lezuse.github.io/rangy/demos/serializer.html).
 
 ## Example
 
