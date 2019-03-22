@@ -22,7 +22,7 @@ The Selection object in Rangy provides a single API for manipulating the user's 
 
 In general, if you are used to Mozilla, WebKit and Opera's selection objects then you'll be able to use Rangy's selection object. There are a few crucial differences, detailed [below](#Working_with_a_Rangy_selection).
 
-You can see a live example of Rangy's selection objects in action [here](http://rangy.googlecode.com/svn/trunk/demos/core.html).
+You can see a live example of Rangy's selection objects in action [here](http://lezuse.github.io/rangy/demos/core.html).
 
 ## Note about documentation formatting
 
