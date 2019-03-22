@@ -16,7 +16,7 @@ Rangy contains a full JavaScript implementation of the methods and properties of
 
 Rangy also provides a number of extra methods on it Range objects, including all of Mozilla's non-standard methods and number of its own extra methods.
 
-You can see a live example of Rangy's range objects in action [here](http://rangy.googlecode.com/svn/trunk/demos/core.html).
+You can see a live example of Rangy's range objects in action [here](http://lezuse.github.io/rangy/demos/core.html).
 
 ## Working with a Rangy Range
 
