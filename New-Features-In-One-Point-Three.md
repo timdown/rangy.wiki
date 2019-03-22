@@ -5,7 +5,7 @@
 
 ### New TextRange module
 
-[Demo page](http://rangy.googlecode.com/svn/trunk/demos/textrange.html)
+[Demo page](http://lezuse.github.io/rangy/demos/textrange.html)
 
 Character and word-based Range and Selection manipulation, relative to the visible text on the page. This is a major new module with some powerful features:
 
@@ -18,7 +18,7 @@ Character and word-based Range and Selection manipulation, relative to the visib
 
 ### New Highlighter module
 
-[Demo page](http://rangy.googlecode.com/svn/trunk/demos/highlighter.html)
+[Demo page](http://lezuse.github.io/rangy/demos/highlighter.html)
 
 API to allow creation, removal, serialization and deserialization of highlights within a page. It uses either character offsets relative to the page's `textContent` or the TextRange module's character-based features to keep track of highlight positions. This should be an improvement on the approach of the previous, unofficial Highlighter module, whose performance worsened exponentially as the number of highlights increased.
 
