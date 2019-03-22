@@ -7,7 +7,7 @@ This module saves and restores a user selection using invisible marker elements 
 
 There is a limitation to this method, which is that due to it being impossible to programmatically create a backwards selection in IE, the backwardsness of a selection is is always lost when it is restored using `rangy.restoreSelection()`.
 
-You can see a live example of this module in action [here](http://rangy.googlecode.com/svn/trunk/demos/saverestore.html).
+You can see a live example of this module in action [here](http://lezuse.github.io/rangy/demos/saverestore.html).
 
 ## Example
 
