@@ -118,7 +118,7 @@ Returns the range as a pair of character indices relative to the start of the vi
 
 #### `findText(mixed searchTerm[, Object options])`
 
-Provides a means of searching text on a page, including using regular expressions. In conjunction with the [[Class Applier module|Class Applier Module]], this can be used to create a custom page search facility (as demonstrated on the [demo page](http://rangy.googlecode.com/svn/trunk/demos/textrange.html)).
+Provides a means of searching text on a page, including using regular expressions. In conjunction with the [[Class Applier module|Class Applier Module]], this can be used to create a custom page search facility (as demonstrated on the [demo page](http://lezuse.github.io/rangy/demos/textrange.html)).
 
 This method searches the visible text of the document for the text specified by `searchTerm`, which may be either a string or a regular expression object. The search starts from the start or end of the range (depending on search direction). The range moves to encompass the first match.
 
