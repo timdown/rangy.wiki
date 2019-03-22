@@ -78,7 +78,7 @@ Internet Explorer supports two different kind of selections. The first, familiar
 document.execCommand("MultipleSelection", null, true);
 ```
 
-Calling the [createRange()](http://msdn.microsoft.com/en-us/library/ms536394%28v=VS.85%29.aspx) method of the browser's native selection object will provide a [ControlRange](http://msdn.microsoft.com/en-us/library/ms537447%28VS.85%29.aspx) object rather than a [TextRange](http://msdn.microsoft.com/en-us/library/ms535872%28VS.85%29.aspx) that you would get with a "Text"-type selection. A ControlRange contains a collection of elements and provides methods to add and remove elements. From my experiments, it appears that only elements that have [layout](http://www.satzansatz.de/cssd/onhavinglayout.html) (also see [MSDN](http://msdn.microsoft.com/en-us/library/bb250481%28VS.85%29.aspx MSDN)) may be added to a ControlRange.
+Calling the [createRange()](http://msdn.microsoft.com/en-us/library/ms536394%28v=VS.85%29.aspx) method of the browser's native selection object will provide a [ControlRange](http://msdn.microsoft.com/en-us/library/ms537447%28VS.85%29.aspx) object rather than a [TextRange](http://msdn.microsoft.com/en-us/library/ms535872%28VS.85%29.aspx) that you would get with a "Text"-type selection. A ControlRange contains a collection of elements and provides methods to add and remove elements. From my experiments, it appears that only elements that have [layout](https://www.sitepoint.com/internet-explorer-haslayout-property/) (also see [MSDN](http://msdn.microsoft.com/en-us/library/bb250481%28VS.85%29.aspx)) may be added to a ControlRange.
 
 Rangy's Selection object fully supports this kind of selection, in the following ways:
 
