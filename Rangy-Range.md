@@ -472,7 +472,7 @@ Returns a Boolean indicating whether the range contains the specified node's con
 
 ##### From v1.2
 
-Returns a Boolean indicating whether the range contains all of the text (within text nodes) contained within `node`. This is to provide an intuitive means of checking whether a range "contains" a node if you consider the range as just in terms of the text it contains without having to worry about niggly details about range boundaries.
+Returns a Boolean indicating whether the range contains all of the text (within text nodes) contained within `node`. This is to provide an intuitive means of checking whether a range "contains" a node if you consider the range just in terms of the text it contains without having to worry about niggly details about range boundaries.
 
 ----
 
@@ -647,7 +647,6 @@ rangy.rangePrototype.insertNodeAtEnd = function(node) {
     var range = this.cloneRange();
     range.collapse(false);
     range.insertNode(node);
-    range.detach();
     this.setEndAfter(node);
 };
 ```
