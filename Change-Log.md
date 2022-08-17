@@ -1,5 +1,24 @@
 # Change log
 
+*17 August 2022*
+
+Rangy 1.3.1 released. Changes since 1.3.0:
+
+- Added [`setBaseAndExtent()`](https://developer.mozilla.org/en-US/docs/Web/API/Selection/setBaseAndExtent) on selection
+- Added [`type`](https://developer.mozilla.org/en-US/docs/Web/API/Selection/type) property to selection
+- Added `parentElement()` on range
+- Class applier: fix bug (see #454). Turns out I [fixed this in 2015](https://github.com/timdown/rangy/commit/f03866610a5f9f75910cd0d8664dd8ac81c9e717) but never rebuilt and published.
+
+----
+*10 May 2015*
+
+Rangy 1.3.0 released. Changes since beta 2:
+
+  * Amend Range.intersectsNode to conform to DOM4
+  * Fixes for issues https://github.com/timdown/rangy/issues/164, https://github.com/timdown/rangy/issues/259, https://github.com/timdown/rangy/issues/293, https://github.com/timdown/rangy/issues/304, https://github.com/timdown/rangy/issues/305
+  * Other minor tweaks and fixes
+
+----
 *22 March 2015*
 
 Rangy 1.3.0-beta.2 released. Second beta release. Changes since beta 1:
